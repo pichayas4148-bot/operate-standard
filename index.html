@@ -1130,7 +1130,8 @@
         // ใส่ URL ของ Google Apps Script Web App ที่นี่ (ลงท้ายด้วย /exec)
         // =========================================================================
         const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3boz4ngMMSiPpvjoUuzuUOlheNJE8n4-AnQkTIUrOHL0iVl2PBcDAAXfQEZGucfE0/exec';
-
+        const ADMIN_PIN = '1234'; // <--- ตั้งรหัสให้ตรงกับใน Apps Script
+        
         // =========================================================================
         // ฐานข้อมูลค่าเริ่มต้น (DEFAULT STANDARD PARAMETERS)
         // =========================================================================
@@ -1369,7 +1370,7 @@
                 const res = await fetch(GAS_WEBAPP_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ data: payloadData })
+                    body: JSON.stringify({ pin: ADMIN_PIN, data: payloadData })
                 });
                 const json = await res.json();
                 if (json.status === 'ok') {
@@ -1392,13 +1393,19 @@
         // สลับโหมดหน้าแสดงผลหลัก <-> หน้าแก้ไขค่ามาตรฐาน
         // =========================================================================
         function toggleMode() {
-            isAdminMode = !isAdminMode;
             const opView = document.getElementById('view-operator');
             const adView = document.getElementById('view-admin');
             const btn = document.getElementById('btn-toggle-mode');
             const title = document.getElementById('header-title');
 
-            if (isAdminMode) {
+        if (!isAdminMode) {
+                const inputPin = prompt('กรุณากรอกรหัสผ่านเพื่อแก้ไขค่ามาตรฐาน:');
+                if (inputPin === null) return; // กดยกเลิก
+                if (inputPin !== ADMIN_PIN) {
+                    alert('❌ รหัสผ่านไม่ถูกต้อง');
+                    return;
+                }
+                isAdminMode = true;
                 renderAdminForms();
                 opView.classList.add('hidden');
                 adView.classList.remove('hidden');
@@ -1406,6 +1413,7 @@
                 btn.classList.add('editing');
                 title.innerText = 'แก้ไขตารางค่าเดินเครื่องมาตรฐาน';
             } else {
+                isAdminMode = false;
                 opView.classList.remove('hidden');
                 adView.classList.add('hidden');
                 btn.innerText = '⚙️ แก้ไขค่ามาตรฐาน';
