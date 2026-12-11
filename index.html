@@ -292,7 +292,7 @@
 
         .hero-unit {
             font-size: 0.95rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-secondary);
         }
 
@@ -324,7 +324,7 @@
         }
 
         .m-val {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--text-primary);
             margin-top: 3px;
@@ -332,6 +332,13 @@
 
         .m-val.highlight {
             color: var(--brand-blue);
+        }
+
+        .m-unit {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-left: 2px;
         }
 
         .chest-table {
@@ -667,7 +674,7 @@
                         <option value="defib">1. Defibrator</option>
                         <option value="forming">2. Forming</option>
                         <option value="hotpress">3. Hot Press</option>
-                        <option value="oven">4. Tipple &amp; ห้องอบ</option>
+                        <option value="oven">4. Tipple</option>
                     </select>
                 </div>
             </div>
@@ -743,8 +750,8 @@
                         <thead>
                             <tr>
                                 <th style="text-align:left;">บ่อเยื่อ (Chest)</th>
-                                <th>Level</th>
-                                <th>% Consist</th>
+                                <th>Level (%)</th>
+                                <th>Consist (%)</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-form-chests"></tbody>
@@ -809,10 +816,10 @@
                 </div>
             </section>
 
-            <!-- 4. TIPPLE & ห้องอบร้อน/ชื้น -->
+            <!-- 4. TIPPLE -->
             <section class="station-card" data-dept="oven">
                 <div class="card-header">
-                    <div class="card-title">4. Tipple &amp; ห้องอบร้อน/ชื้น</div>
+                    <div class="card-title">4. Tipple</div>
                     <span class="status-badge" id="badge-oven-std">STD 09/05/69</span>
                 </div>
 
@@ -837,16 +844,9 @@
                     </div>
                 </div>
 
-                <div class="hero-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <div>
-                        <div class="hero-label">จำนวนแผ่นต่อ 1 ชั้น (ตู้ Wagon)</div>
-                        <div class="hero-value"><span id="val-wagon-sheets">5</span> <span class="hero-unit">แผ่น / ชั้น</span></div>
-                    </div>
-                    <div style="text-align:right;">
-                        <div class="m-label">การจัดหน้าสัมผัส</div>
-                        <div style="font-size:0.86rem; font-weight:800; color:var(--brand-navy); white-space:pre-line;" id="val-oven-contact">หันด้านตะแกรง
-ออกนอก 2 ด้าน</div>
-                    </div>
+                <div class="hero-box" style="margin-bottom:10px;">
+                    <div class="hero-label">จำนวนแผ่นต่อ 1 ชั้น (ตู้ Wagon)</div>
+                    <div class="hero-value"><span id="val-wagon-sheets">5</span> <span class="hero-unit">แผ่น / ชั้น</span></div>
                 </div>
 
                 <div class="metric-grid">
@@ -892,7 +892,7 @@
                 <button type="button" class="admin-tab active" onclick="switchAdminTab('defib', this)">1. Defibrator</button>
                 <button type="button" class="admin-tab" onclick="switchAdminTab('forming', this)">2. Forming</button>
                 <button type="button" class="admin-tab" onclick="switchAdminTab('hotpress', this)">3. Hot Press</button>
-                <button type="button" class="admin-tab" onclick="switchAdminTab('oven', this)">4. Tipple &amp; ห้องอบ</button>
+                <button type="button" class="admin-tab" onclick="switchAdminTab('oven', this)">4. Tipple</button>
             </div>
         </div>
 
@@ -950,7 +950,7 @@
                     <div class="section-subtitle">บ่อเยื่อ Line 1</div>
                     <div class="table-scroll" style="margin-bottom:14px;">
                         <table class="edit-table">
-                            <thead><tr><th>ชื่อบ่อ</th><th>Level</th><th>% Consist</th></tr></thead>
+                            <thead><tr><th>ชื่อบ่อ</th><th>Level (%)</th><th>Consist (%)</th></tr></thead>
                             <tbody id="edit-form-chest1"></tbody>
                         </table>
                     </div>
@@ -958,7 +958,7 @@
                     <div class="section-subtitle">บ่อเยื่อ Line 2</div>
                     <div class="table-scroll">
                         <table class="edit-table">
-                            <thead><tr><th>ชื่อบ่อ</th><th>Level</th><th>% Consist</th></tr></thead>
+                            <thead><tr><th>ชื่อบ่อ</th><th>Level (%)</th><th>Consist (%)</th></tr></thead>
                             <tbody id="edit-form-chest2"></tbody>
                         </table>
                     </div>
@@ -1063,11 +1063,11 @@
                 </div>
             </div>
 
-            <!-- TAB 4: TIPPLE & OVEN -->
+            <!-- TAB 4: TIPPLE -->
             <div class="admin-panel hidden" id="panel-oven">
                 <div class="station-card">
                     <div class="card-header">
-                        <div class="card-title">4.1 ค่าคงที่ &amp; เงื่อนไขทั่วไป (Tipple &amp; ห้องอบ)</div>
+                        <div class="card-title">4.1 ค่าคงที่ &amp; เงื่อนไขทั่วไป (Tipple)</div>
                         <span class="status-badge">แก้ไขได้โดยตรง</span>
                     </div>
                     <div class="table-scroll" style="margin-bottom:16px;">
@@ -1159,14 +1159,14 @@
             forming: {
                 wetMult: 5.0,
                 chestsL1: [
-                    { name: 'Chest 4', lvl: '20 – 80 %', consist: '4.0 – 5.0 %' },
-                    { name: 'Chest 8', lvl: '50 – 60 %', consist: '3.0 – 3.5 %' },
-                    { name: 'Chest 7', lvl: '80 %',      consist: '2.0 – 2.5 %' }
+                    { name: 'Chest 4', lvl: '20 – 80', consist: '4.0 – 5.0' },
+                    { name: 'Chest 8', lvl: '50 – 60', consist: '3.0 – 3.5' },
+                    { name: 'Chest 7', lvl: '80',      consist: '2.0 – 2.5' }
                 ],
                 chestsL2: [
-                    { name: 'Chest 3', lvl: '20 – 80 %', consist: '4.0 – 5.0 %' },
-                    { name: 'Chest 5', lvl: '50 – 60 %', consist: '3.0 – 3.5 %' },
-                    { name: 'Chest 6', lvl: '80 %',      consist: '2.0 – 2.5 %' }
+                    { name: 'Chest 3', lvl: '20 – 80', consist: '4.0 – 5.0' },
+                    { name: 'Chest 5', lvl: '50 – 60', consist: '3.0 – 3.5' },
+                    { name: 'Chest 6', lvl: '80',      consist: '2.0 – 2.5' }
                 ],
                 speedByThick: [
                     { key: '1.6', label: '1.6 mm', l1: 25, l2: 24 },
@@ -1306,6 +1306,10 @@
             setTimeout(() => toast.classList.remove('show'), 2800);
         }
 
+        function formatUnitHtml(str) {
+            return String(str).replace(/(bar|°C|%)/gi, '<span class="m-unit">$1</span>');
+        }
+
         // =========================================================================
         // เชื่อมต่อ GOOGLE SHEETS (ดึงข้อมูลล่าสุด / บันทึกข้อมูลขึ้น Cloud)
         // =========================================================================
@@ -1318,7 +1322,7 @@
                 setSyncIndicator('offline', 'ยังไม่ใส่ URL Google Sheets (โหมดออฟไลน์)');
                 return;
             }
-            if (isAdminMode && !manualTrigger) return; // ไม่ดึงข้อมูลมาทับระหว่างกำลังพิมพ์แก้
+            if (isAdminMode && !manualTrigger) return;
 
             if (manualTrigger) setSyncIndicator('syncing', 'กำลังดึงข้อมูลล่าสุด...');
 
@@ -1327,7 +1331,6 @@
                 const json = await res.json();
 
                 if (json.status === 'ok' && json.data) {
-                    const isNewUpdate = (json.updatedAt && json.updatedAt !== lastSyncedStr);
                     appData = json.data;
                     lastSyncedStr = json.updatedAt || '';
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
@@ -1341,7 +1344,6 @@
                     setSyncIndicator('online', `ONLINE • อัปเดตล่าสุด ${lastSyncedStr}`);
                     if (manualTrigger) showToast('🔄 ซิงก์ข้อมูลล่าสุดจาก Google Sheets แล้ว');
                 } else if (json.status === 'empty') {
-                    // ยังไม่เคยบันทึกขึ้น Sheet -> ส่งค่าเริ่มต้นขึ้นไปสร้างครั้งแรกอัตโนมัติ
                     await pushToCloud(appData, false);
                 }
             } catch (err) {
@@ -1470,22 +1472,22 @@
             const dCfg = appData.defib;
             const dsMatch = dCfg.dsByThick.find(row => t <= row.maxT) || dCfg.dsByThick[dCfg.dsByThick.length - 1];
             document.getElementById('val-defib-ds').innerText = dsMatch.val;
-            document.getElementById('val-defib-steam').innerText = dCfg.steamPressure;
-            document.getElementById('val-defib-pre-lvl').innerText = dCfg.preheaterLvl;
-            document.getElementById('val-defib-pre-temp').innerText = dCfg.preheaterTemp;
-            document.getElementById('val-defib-c3-lvl').innerText = dCfg.chestLvl;
-            document.getElementById('val-defib-c3-consist').innerText = dCfg.chestConsist;
+            document.getElementById('val-defib-steam').innerHTML = formatUnitHtml(dCfg.steamPressure);
+            document.getElementById('val-defib-pre-lvl').innerHTML = formatUnitHtml(dCfg.preheaterLvl);
+            document.getElementById('val-defib-pre-temp').innerHTML = formatUnitHtml(dCfg.preheaterTemp);
+            document.getElementById('val-defib-c3-lvl').innerHTML = formatUnitHtml(dCfg.chestLvl);
+            document.getElementById('val-defib-c3-consist').innerHTML = formatUnitHtml(dCfg.chestConsist);
 
             const chestTitleEl = document.getElementById('title-defib-chest');
             if (selectedLine === 1) {
                 document.getElementById('title-defib').innerText = '1. Defibrator (D3)';
                 document.getElementById('badge-defib-line').innerText = 'LINE 1';
-                document.getElementById('val-defib-chipbin').innerText = dCfg.chipbinL1;
+                document.getElementById('val-defib-chipbin').innerHTML = formatUnitHtml(dCfg.chipbinL1);
                 if (chestTitleEl) chestTitleEl.innerText = 'Chest 4';
             } else {
                 document.getElementById('title-defib').innerText = '1. Defibrator (D1/D2)';
                 document.getElementById('badge-defib-line').innerText = 'LINE 2';
-                document.getElementById('val-defib-chipbin').innerHTML = `${dCfg.chipbinL2_d1}<br>${dCfg.chipbinL2_d2}`;
+                document.getElementById('val-defib-chipbin').innerHTML = `${formatUnitHtml(dCfg.chipbinL2_d1)}<br>${formatUnitHtml(dCfg.chipbinL2_d2)}`;
                 if (chestTitleEl) chestTitleEl.innerText = 'Chest 3';
             }
 
@@ -1511,10 +1513,10 @@
 
                 document.getElementById('title-form-speeds').innerText = 'ค่าควบคุมสำหรับ Line 1';
                 document.getElementById('grid-form-specific').innerHTML = `
-                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l1.cc} %</div></div>
-                    <div class="metric-item"><div class="m-label">Speed A1.0</div><div class="m-val highlight">${l1.a10} %</div></div>
-                    <div class="metric-item"><div class="m-label">Speed A1</div><div class="m-val highlight">${l1.a1} %</div></div>
-                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l1.fb} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l1.cc} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Speed A1.0</div><div class="m-val highlight">${l1.a10} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Speed A1</div><div class="m-val highlight">${l1.a1} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l1.fb} <span class="m-unit">%</span></div></div>
                 `;
             } else {
                 const l2 = findNearestSpeedRow(fCfg.l2SpeedTable, formSpeed);
@@ -1526,10 +1528,10 @@
 
                 document.getElementById('title-form-speeds').innerText = 'ค่าควบคุมสำหรับ Line 2';
                 document.getElementById('grid-form-specific').innerHTML = `
-                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l2.cc} %</div></div>
-                    <div class="metric-item"><div class="m-label">Speed WB1.1</div><div class="m-val highlight">${l2.wb} %</div></div>
-                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l2.fb} %</div></div>
-                    <div class="metric-item"><div class="m-label">Suction Wire</div><div class="m-val highlight">${l2.sw} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l2.cc} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Speed WB1.1</div><div class="m-val highlight">${l2.wb} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l2.fb} <span class="m-unit">%</span></div></div>
+                    <div class="metric-item"><div class="m-label">Suction Wire</div><div class="m-val highlight">${l2.sw} <span class="m-unit">%</span></div></div>
                 `;
             }
 
@@ -1560,19 +1562,18 @@
                 document.getElementById('lbl-hp-t3').innerText = 'T3';
             }
 
-            document.getElementById('val-hp-g2').innerText = `${hpData.p1} bar`;
-            document.getElementById('val-hp-g3').innerText = `${hpData.p2} bar`;
-            document.getElementById('val-hp-g4').innerText = `${hpData.p3} bar`;
-            document.getElementById('val-hp-t1').innerText = `${hpData.t1} s`;
-            document.getElementById('val-hp-t2').innerText = `${hpData.t2} s`;
-            document.getElementById('val-hp-t3').innerText = `${hpData.t3} s`;
-            document.getElementById('val-hp-pressup').innerText = `${hpData.pu} s`;
-            document.getElementById('val-hp-total').innerText = `${totalHpTime} s`;
+            document.getElementById('val-hp-g2').innerHTML = `${hpData.p1} <span class="m-unit">bar</span>`;
+            document.getElementById('val-hp-g3').innerHTML = `${hpData.p2} <span class="m-unit">bar</span>`;
+            document.getElementById('val-hp-g4').innerHTML = `${hpData.p3} <span class="m-unit">bar</span>`;
+            document.getElementById('val-hp-t1').innerHTML = `${hpData.t1} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-t2').innerHTML = `${hpData.t2} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-t3').innerHTML = `${hpData.t3} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-pressup').innerHTML = `${hpData.pu} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
 
-            // ================= 4. TIPPLE & ห้องอบร้อน/ชื้น =================
+            // ================= 4. TIPPLE =================
             const oCfg = appData.oven;
             document.getElementById('badge-oven-std').innerText = oCfg.stdBadge;
-            document.getElementById('val-oven-contact').innerText = oCfg.contactNote;
             document.getElementById('lbl-humid-spec').innerText = oCfg.humidSpecLabel;
             document.getElementById('oven-alert-note').innerText = oCfg.waAlertText;
 
