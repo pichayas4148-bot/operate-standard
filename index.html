@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>คู่มือค่าเดินเครื่องมาตรฐาน (Operate Parameter)</title>
+    <style>
+        :root {
+            --brand-navy: #1e3a8a;
+            --brand-blue: #2563eb;
+            --brand-tint: #eff6ff;
+            --brand-border: #bfdbfe;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-light: #e2e8f0;
+            --border-mid: #cbd5e1;
+            --success-green: #15803d;
+            --danger-red: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            padding-bottom: 56px;
+            line-height: 1.45;
+        }
+
+        /* ================= HEADER ================= */
+        .app-header {
+            background: var(--brand-navy);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-header .sub-title {
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+            color: #bfdbfe;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .sync-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+        .sync-dot.online { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+        .sync-dot.syncing { background: #facc15; }
+        .sync-dot.offline { background: #f87171; }
+
+        .app-header h1 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .mode-switch-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+
+        .mode-switch-btn.editing {
+            background: #ffffff;
+            color: var(--brand-navy);
+            border-color: #ffffff;
+        }
+
+        /* ================= STICKY SELECTOR BAR ================= */
+        .selector-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            padding: 14px 16px;
+            border-bottom: 1.5px solid var(--border-mid);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .selector-group {
+            margin-bottom: 12px;
+        }
+
+        .selector-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .selector-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .spec-summary {
+            color: var(--brand-blue);
+            font-weight: 800;
+        }
+
+        .pill-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .pill-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .thick-pill {
+            flex: 0 0 auto;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-mid);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .thick-pill.active {
+            background: var(--brand-blue);
+            border-color: var(--brand-blue);
+            color: #ffffff;
+        }
+
+        .control-row {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 10px;
+        }
+
+        .line-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-subtle);
+            padding: 3px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-mid);
+        }
+
+        .line-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 4px;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .line-btn.active {
+            background: var(--brand-blue);
+            color: #ffffff;
+        }
+
+        select.mobile-select {
+            width: 100%;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-mid);
+            background: var(--bg-card);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+        .container {
+            max-width: 720px;
+            margin: 16px auto 0;
+            padding: 0 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .station-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 18px;
+            border: 1.5px solid var(--border-light);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .station-card.hidden, .hidden {
+            display: none !important;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1.5px solid var(--border-light);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--brand-navy);
+        }
+
+        .status-badge {
+            background: var(--brand-tint);
+            color: var(--brand-navy);
+            border: 1px solid var(--brand-border);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .section-divider {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-subtitle {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .hero-box {
+            background: var(--brand-tint);
+            border: 1.5px solid var(--brand-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .hero-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--brand-navy);
+        }
+
+        .hero-value {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--brand-blue);
+            margin-top: 2px;
+            line-height: 1.15;
+        }
+
+        .hero-unit {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .metric-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .metric-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .m-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        .m-val {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-top: 3px;
+        }
+
+        .m-val.highlight {
+            color: var(--brand-blue);
+        }
+
+        .chest-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chest-table th {
+            background: var(--brand-tint);
+            color: var(--brand-navy);
+            font-weight: 800;
+            padding: 9px 12px;
+            text-align: center;
+            font-size: 0.84rem;
+            border-bottom: 1px solid var(--brand-border);
+        }
+
+        .chest-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .chest-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .chest-table td:first-child {
+            text-align: left;
+            color: var(--brand-navy);
+        }
+
+        .heat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-mid);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .heat-table td {
+            border: 1px solid var(--border-mid);
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            width: 19%;
+        }
+
+        .heat-table td:first-child {
+            width: 24%;
+            text-align: left;
+            padding-left: 10px;
+            background: var(--brand-tint);
+            color: var(--brand-navy);
+            font-size: 0.85rem;
+        }
+
+        .oven-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .alert-note {
+            margin-top: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .readonly-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            padding: 0 16px;
+        }
+
+        /* ================= ADMIN / EDIT MODE STYLES ================= */
+        .admin-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            padding: 12px 16px;
+            border-bottom: 1.5px solid var(--border-mid);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .btn-action {
+            border: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-action:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-save {
+            background: var(--brand-blue);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: var(--brand-tint);
+            color: var(--brand-navy);
+            border: 1px solid var(--brand-border);
+        }
+
+        .btn-danger {
+            background: #fef2f2;
+            color: var(--danger-red);
+            border: 1px solid #fecaca;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .admin-tab {
+            flex: 0 0 auto;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-mid);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .admin-tab.active {
+            background: var(--brand-navy);
+            border-color: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        .admin-container {
+            max-width: 960px;
+            margin: 16px auto 0;
+            padding: 0 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-mid);
+            border-radius: 10px;
+        }
+
+        .edit-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+            background: var(--bg-card);
+        }
+
+        .edit-table th {
+            background: var(--brand-tint);
+            color: var(--brand-navy);
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 8px 6px;
+            border-bottom: 1.5px solid var(--border-border);
+            border-right: 1px solid var(--border-light);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .edit-table td {
+            padding: 6px;
+            border-bottom: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .edit-table td.row-key {
+            background: var(--bg-subtle);
+            color: var(--brand-navy);
+            font-weight: 800;
+            white-space: nowrap;
+            padding: 6px 10px;
+        }
+
+        .cell-input {
+            width: 100%;
+            min-width: 68px;
+            padding: 6px 8px;
+            border: 1px solid var(--border-mid);
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .cell-input.left {
+            text-align: left;
+            min-width: 120px;
+        }
+
+        .cell-input:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            background: var(--brand-tint);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-navy);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บ -->
+    <header class="app-header">
+        <div>
+            <div class="sub-title">
+                <span class="sync-dot" id="sync-dot"></span>
+                <span id="sync-status-text">กำลังเชื่อมต่อฐานข้อมูล...</span>
+            </div>
+            <h1 id="header-title">ค่าเดินเครื่องมาตรฐานตามความหนา</h1>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="mode-switch-btn" onclick="syncFromCloud(true)" title="ดึงข้อมูลล่าสุดทันที">🔄</button>
+            <button type="button" class="mode-switch-btn" id="btn-toggle-mode" onclick="toggleMode()">⚙️ แก้ไขค่ามาตรฐาน</button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- โหมดที่ 1: หน้าแสดงผลหลัก (OPERATOR VIEW - READ-ONLY)                  -->
+    <!-- ===================================================================== -->
+    <div id="view-operator">
+        <div class="selector-bar">
+            <div class="selector-group">
+                <div class="selector-label">
+                    <span>1. เลือกความหนา (mm)</span>
+                    <span class="spec-summary" id="badge-selected-spec">2.0 mm • Line 1</span>
+                </div>
+                <div class="pill-scroll" id="thickness-pills">
+                    <button type="button" class="thick-pill" data-val="1.6">1.6 mm</button>
+                    <button type="button" class="thick-pill active" data-val="2.0">2.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="2.2">2.2 mm</button>
+                    <button type="button" class="thick-pill" data-val="2.5">2.5 mm</button>
+                    <button type="button" class="thick-pill" data-val="3.0">3.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="3.2">3.2 mm</button>
+                    <button type="button" class="thick-pill" data-val="3.5">3.5 mm</button>
+                    <button type="button" class="thick-pill" data-val="4.0">4.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="4.5">4.5 mm</button>
+                    <button type="button" class="thick-pill" data-val="5.0">5.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="6.0">6.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="6.5">&gt; 6.0 mm</button>
+                </div>
+            </div>
+
+            <div class="selector-group control-row">
+                <div>
+                    <div class="selector-label">2. สายการผลิต</div>
+                    <div class="line-toggle">
+                        <button type="button" class="line-btn active" id="btn-line-1" onclick="setLine(1)">Line 1</button>
+                        <button type="button" class="line-btn" id="btn-line-2" onclick="setLine(2)">Line 2</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="selector-label">3. เลือกหน่วยงาน</div>
+                    <select class="mobile-select" id="dept-filter" onchange="filterDepartment()">
+                        <option value="all">แสดงทุกหน่วยงาน</option>
+                        <option value="defib">1. Defibrator</option>
+                        <option value="forming">2. Forming</option>
+                        <option value="hotpress">3. Hot Press</option>
+                        <option value="oven">4. Tipple &amp; ห้องอบ</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <main class="container">
+            <!-- 1. DEFIBRATOR -->
+            <section class="station-card" data-dept="defib">
+                <div class="card-header">
+                    <div class="card-title" id="title-defib">1. Defibrator (D3)</div>
+                    <span class="status-badge" id="badge-defib-line">LINE 1</span>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric-item">
+                        <div class="m-label">Ds (Density)</div>
+                        <div class="m-val highlight" id="val-defib-ds">-</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="m-label">Steam Pressure</div>
+                        <div class="m-val highlight" id="val-defib-steam">-</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="m-label">Level Chipbin</div>
+                        <div class="m-val" id="val-defib-chipbin">-</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="m-label">Level Preheater</div>
+                        <div class="m-val" id="val-defib-pre-lvl">-</div>
+                    </div>
+                    <div class="metric-item full">
+                        <div class="m-label">Temp Preheater</div>
+                        <div class="m-val" id="val-defib-pre-temp">-</div>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <div class="section-subtitle" id="title-defib-chest">Chest 4</div>
+                    <div class="metric-grid">
+                        <div class="metric-item">
+                            <div class="m-label">Level</div>
+                            <div class="m-val" id="val-defib-c3-lvl">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="m-label">% Consist</div>
+                            <div class="m-val highlight" id="val-defib-c3-consist">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. FORMING -->
+            <section class="station-card" data-dept="forming">
+                <div class="card-header">
+                    <div class="card-title" id="title-forming">2. Forming (Line 1)</div>
+                    <span class="status-badge">LINE 1</span>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="hero-box">
+                        <div class="hero-label">Speed</div>
+                        <div class="hero-value"><span id="val-form-speed">25</span> <span class="hero-unit">m/min</span></div>
+                    </div>
+                    <div class="hero-box">
+                        <div class="hero-label">Wet Sheet Thickness</div>
+                        <div class="hero-value"><span id="val-form-wetsheet">~ 10.0</span> <span class="hero-unit">mm</span></div>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <div class="section-subtitle" id="title-form-chests">Chest (Line 1)</div>
+                    <table class="chest-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;">บ่อเยื่อ (Chest)</th>
+                                <th>Level</th>
+                                <th>% Consist</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-form-chests"></tbody>
+                    </table>
+                </div>
+
+                <div class="section-divider">
+                    <div class="section-subtitle" id="title-form-speeds">ค่าควบคุมสำหรับ Line 1</div>
+                    <div class="metric-grid" id="grid-form-specific"></div>
+                </div>
+            </section>
+
+            <!-- 3. HOT PRESS -->
+            <section class="station-card" data-dept="hotpress">
+                <div class="card-header">
+                    <div class="card-title" id="title-hotpress">3. Hot Press (Line 1)</div>
+                    <span class="status-badge" id="badge-hp-line">LINE 1</span>
+                </div>
+
+                <div class="section-subtitle">แรงดัน (Pressure)</div>
+                <div class="metric-grid three-col">
+                    <div class="metric-item">
+                        <div class="m-label" id="lbl-hp-p1">G2</div>
+                        <div class="m-val highlight" id="val-hp-g2">-</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="m-label" id="lbl-hp-p2">G3</div>
+                        <div class="m-val highlight" id="val-hp-g3">-</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="m-label" id="lbl-hp-p3">G4</div>
+                        <div class="m-val highlight" id="val-hp-g4">-</div>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <div class="section-subtitle" id="title-hp-steps">เวลาอัดร้อน (Line 1)</div>
+                    <div class="metric-grid three-col" style="margin-bottom: 10px;">
+                        <div class="metric-item">
+                            <div class="m-label" id="lbl-hp-t1">Tr1</div>
+                            <div class="m-val" id="val-hp-t1">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="m-label" id="lbl-hp-t2">Tr2</div>
+                            <div class="m-val" id="val-hp-t2">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="m-label" id="lbl-hp-t3">Tr3</div>
+                            <div class="m-val" id="val-hp-t3">-</div>
+                        </div>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric-item">
+                            <div class="m-label">Press up Time</div>
+                            <div class="m-val" id="val-hp-pressup">-</div>
+                        </div>
+                        <div class="metric-item" style="background:var(--brand-tint); border-color:var(--brand-border);">
+                            <div class="m-label" style="color:var(--brand-navy);">Total Time</div>
+                            <div class="m-val highlight" id="val-hp-total">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TIPPLE & ห้องอบร้อน/ชื้น -->
+            <section class="station-card" data-dept="oven">
+                <div class="card-header">
+                    <div class="card-title">4. Tipple &amp; ห้องอบร้อน/ชื้น</div>
+                    <span class="status-badge" id="badge-oven-std">STD 09/05/69</span>
+                </div>
+
+                <div class="oven-controls">
+                    <div>
+                        <div class="m-label" style="margin-bottom:4px;">กลุ่มลูกค้า / Condition</div>
+                        <select class="mobile-select" id="oven-cond" onchange="updateDashboard()">
+                            <option value="normal" selected>งานทั่วไป (4'x8')</option>
+                            <option value="auto_4x8">ลูกค้ารถยนต์ (4'x8')</option>
+                            <option value="auto_small">ลูกค้ารถยนต์ (4'x4'-6')</option>
+                            <option value="glass_std">พรเทพ/Glass (4'x5'-8')</option>
+                            <option value="glass_small">พรเทพ/Glass (≤1150x4510)</option>
+                            <option value="wa">งาน WA (4'x8')</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="m-label" style="margin-bottom:4px;">ความเรียบบอร์ด</div>
+                        <select class="mobile-select" id="oven-flat" onchange="updateDashboard()">
+                            <option value="flat" selected>เน้นบอร์ดไม่โก่ง</option>
+                            <option value="non_flat">ไม่เน้นบอร์ดไม่โก่ง</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="hero-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div>
+                        <div class="hero-label">จำนวนแผ่นต่อ 1 ชั้น (ตู้ Wagon)</div>
+                        <div class="hero-value"><span id="val-wagon-sheets">5</span> <span class="hero-unit">แผ่น / ชั้น</span></div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div class="m-label">การจัดหน้าสัมผัส</div>
+                        <div style="font-size:0.86rem; font-weight:800; color:var(--brand-navy); white-space:pre-line;" id="val-oven-contact">หันด้านตะแกรง
+ออกนอก 2 ด้าน</div>
+                    </div>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric-item full">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="m-label">ห้องอบร้อน</span>
+                            <span class="m-label" id="val-heat-total" style="color:var(--text-primary); font-weight:800;">-</span>
+                        </div>
+                        <div id="heat-table-container"></div>
+                    </div>
+                    <div class="metric-item full">
+                        <div class="m-label" id="lbl-humid-spec">ห้องอบชื้น (80°C | 85% RH | ไอน้ำ 4 bar)</div>
+                        <div class="m-val" id="val-humid-info">เวลาอบชื้น: -</div>
+                    </div>
+                </div>
+                <div class="alert-note" id="oven-alert-note">* ใช้อบร้อนไม่เกิน 7 ห้อง</div>
+            </section>
+        </main>
+
+        <div class="readonly-footer" id="footer-sync-info">
+            ซิงก์ข้อมูลอัตโนมัติทุก 15 วินาที • หากแก้ค่าที่หน้าต่างแก้ไข มือถือทุกเครื่องจะอัปเดตตามทันที
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- โหมดที่ 2: หน้าต่างแก้ไขข้อมูลมาตรฐาน (ADMIN / EDITOR VIEW)            -->
+    <!-- ===================================================================== -->
+    <div id="view-admin" class="hidden">
+        <div class="admin-toolbar">
+            <div class="admin-actions">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-action btn-save" id="btn-save-cloud" onclick="saveAdminChanges()">☁️ บันทึกขึ้น Google Sheets (อัปเดตทุกเครื่อง)</button>
+                    <button type="button" class="btn-action btn-secondary" onclick="exportConfigJSON()">⬇️ สำรองไฟล์ (.json)</button>
+                    <label class="btn-action btn-secondary" style="display:inline-flex; align-items:center;">
+                        ⬆️ นำเข้าไฟล์
+                        <input type="file" id="import-json-input" accept=".json" style="display:none;" onchange="importConfigJSON(event)">
+                    </label>
+                </div>
+                <button type="button" class="btn-action btn-danger" onclick="resetToDefault()">↺ คืนค่าเริ่มต้น</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab active" onclick="switchAdminTab('defib', this)">1. Defibrator</button>
+                <button type="button" class="admin-tab" onclick="switchAdminTab('forming', this)">2. Forming</button>
+                <button type="button" class="admin-tab" onclick="switchAdminTab('hotpress', this)">3. Hot Press</button>
+                <button type="button" class="admin-tab" onclick="switchAdminTab('oven', this)">4. Tipple &amp; ห้องอบ</button>
+            </div>
+        </div>
+
+        <div class="admin-container">
+            <!-- TAB 1: DEFIBRATOR -->
+            <div class="admin-panel" id="panel-defib">
+                <div class="station-card">
+                    <div class="card-header">
+                        <div class="card-title">1.1 ค่ามาตรฐานคงที่ (Defibrator &amp; Chest)</div>
+                        <span class="status-badge">แก้ไขได้โดยตรง</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="edit-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left; padding-left:10px;">รายการพารามิเตอร์</th>
+                                    <th>ค่ามาตรฐานที่แสดงผล</th>
+                                </tr>
+                            </thead>
+                            <tbody id="edit-defib-const"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-divider">
+                        <div class="section-subtitle">1.2 ตารางค่า Ds (Density) ตามความหนาบอร์ด</div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>ช่วงความหนาบอร์ด</th>
+                                        <th>ค่า Ds (Density)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-defib-ds"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FORMING -->
+            <div class="admin-panel hidden" id="panel-forming">
+                <div class="station-card">
+                    <div class="card-header">
+                        <div class="card-title">2.1 ค่าคงที่ &amp; ตารางบ่อเยื่อ (Chest)</div>
+                        <span class="status-badge">แก้ไขได้โดยตรง</span>
+                    </div>
+                    <div class="metric-grid" style="margin-bottom:14px;">
+                        <div class="metric-item">
+                            <div class="m-label">ตัวคูณความหนาแผ่นเปียก (เท่าของความหนาบอร์ด)</div>
+                            <input type="number" step="0.1" class="cell-input" id="inp-wet-mult" style="margin-top:6px;">
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle">บ่อเยื่อ Line 1</div>
+                    <div class="table-scroll" style="margin-bottom:14px;">
+                        <table class="edit-table">
+                            <thead><tr><th>ชื่อบ่อ</th><th>Level</th><th>% Consist</th></tr></thead>
+                            <tbody id="edit-form-chest1"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-subtitle">บ่อเยื่อ Line 2</div>
+                    <div class="table-scroll">
+                        <table class="edit-table">
+                            <thead><tr><th>ชื่อบ่อ</th><th>Level</th><th>% Consist</th></tr></thead>
+                            <tbody id="edit-form-chest2"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-divider">
+                        <div class="section-subtitle">2.2 ตาราง Speed (m/min) ตามความหนา</div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>ความหนา (mm)</th>
+                                        <th>Speed Line 1 (m/min)</th>
+                                        <th>Speed Line 2 (m/min)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-form-thick-speed"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <div class="section-subtitle">2.3 ตารางค่าควบคุมตาม Speed — Line 1</div>
+                        <div class="table-scroll" style="margin-bottom:14px;">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Speed</th>
+                                        <th>Cross Cutter (%)</th>
+                                        <th>A1.0 (%)</th>
+                                        <th>A1 (%)</th>
+                                        <th>Flab Broke (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-form-l1-table"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-subtitle">2.4 ตารางค่าควบคุมตาม Speed — Line 2</div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Speed</th>
+                                        <th>Cross Cutter (%)</th>
+                                        <th>WB1.1 (%)</th>
+                                        <th>Flab Broke (%)</th>
+                                        <th>Suction Wire (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-form-l2-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: HOT PRESS -->
+            <div class="admin-panel hidden" id="panel-hotpress">
+                <div class="station-card">
+                    <div class="card-header">
+                        <div class="card-title">3.1 ตาราง Hot Press — Line 1 (G2, G3, G4, Tr1–Tr3)</div>
+                        <span class="status-badge">LINE 1</span>
+                    </div>
+                    <div class="table-scroll" style="margin-bottom:16px;">
+                        <table class="edit-table">
+                            <thead>
+                                <tr>
+                                    <th>ความหนา</th>
+                                    <th>G2 (bar)</th>
+                                    <th>G3 (bar)</th>
+                                    <th>G4 (bar)</th>
+                                    <th>Tr1 (s)</th>
+                                    <th>Tr2 (s)</th>
+                                    <th>Tr3 (s)</th>
+                                    <th>Press up (s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="edit-hp-l1"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-divider">
+                        <div class="section-subtitle">3.2 ตาราง Hot Press — Line 2 (P4, P5, P6, T1–T3)</div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>ความหนา</th>
+                                        <th>P4 (bar)</th>
+                                        <th>P5 (bar)</th>
+                                        <th>P6 (bar)</th>
+                                        <th>T1 (s)</th>
+                                        <th>T2 (s)</th>
+                                        <th>T3 (s)</th>
+                                        <th>Press up (s)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-hp-l2"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: TIPPLE & OVEN -->
+            <div class="admin-panel hidden" id="panel-oven">
+                <div class="station-card">
+                    <div class="card-header">
+                        <div class="card-title">4.1 ค่าคงที่ &amp; เงื่อนไขทั่วไป (Tipple &amp; ห้องอบ)</div>
+                        <span class="status-badge">แก้ไขได้โดยตรง</span>
+                    </div>
+                    <div class="table-scroll" style="margin-bottom:16px;">
+                        <table class="edit-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left; padding-left:10px;">รายการตั้งค่า</th>
+                                    <th>ค่ามาตรฐาน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="edit-oven-const"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-divider">
+                        <div class="section-subtitle">4.2 ตารางเงื่อนไขกลุ่มลูกค้าพิเศษ (รถยนต์ / Glass / WA)</div>
+                        <div class="table-scroll" style="margin-bottom:16px;">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>เงื่อนไข / ความหนา</th>
+                                        <th>แผ่น/ชั้น</th>
+                                        <th>Temp 4 ช่วง (°C)</th>
+                                        <th>เวลาอบร้อน 4 ช่วง</th>
+                                        <th>เวลารวมอบร้อน</th>
+                                        <th>อบชื้น (Line 1)</th>
+                                        <th>อบชื้น (Line 2)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-oven-special"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-subtitle">4.3 ตารางงานทั่วไป (4'x8') แยกตามความหนา</div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th>ความหนา</th>
+                                        <th>แผ่น/ชั้น</th>
+                                        <th>Temp 4 ช่วง (°C)</th>
+                                        <th>เวลาอบร้อน 4 ช่วง</th>
+                                        <th>เวลารวมอบร้อน</th>
+                                        <th>เวลาอบชื้น</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-oven-normal"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toast-msg">บันทึกค่ามาตรฐานเรียบร้อยแล้ว</div>
+
+    <script>
+        // =========================================================================
+        // ใส่ URL ของ Google Apps Script Web App ที่นี่ (ลงท้ายด้วย /exec)
+        // =========================================================================
+        const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3boz4ngMMSiPpvjoUuzuUOlheNJE8n4-AnQkTIUrOHL0iVl2PBcDAAXfQEZGucfE0/exec';
+
+        // =========================================================================
+        // ฐานข้อมูลค่าเริ่มต้น (DEFAULT STANDARD PARAMETERS)
+        // =========================================================================
+        const DEFAULT_PARAMS = {
+            defib: {
+                steamPressure: '7 – 9 bar',
+                chipbinL1: 'D3 = 55-60 %',
+                chipbinL2_d1: 'D1 = 45-50 %',
+                chipbinL2_d2: 'D2 = 30-40 %',
+                preheaterLvl: '80 %',
+                preheaterTemp: '170 – 178 °C',
+                chestLvl: '20 - 80 %',
+                chestConsist: '4 - 5 %',
+                dsByThick: [
+                    { label: '1.6 – 1.8 mm', maxT: 1.8, val: '33-34' },
+                    { label: '2.0 mm',       maxT: 2.0, val: '31-32' },
+                    { label: '2.2 mm',       maxT: 2.2, val: '29-30' },
+                    { label: '2.5 mm',       maxT: 2.5, val: '27-28' },
+                    { label: '3.0 mm',       maxT: 3.0, val: '25-26' },
+                    { label: '3.2 mm',       maxT: 3.2, val: '24-25' },
+                    { label: '3.5 – 4.0 mm', maxT: 4.0, val: '23-24' },
+                    { label: '4.5 – 5.0 mm', maxT: 5.0, val: '22-23' },
+                    { label: '> 5.0 mm',     maxT: 99,  val: '21-22' }
+                ]
+            },
+            forming: {
+                wetMult: 5.0,
+                chestsL1: [
+                    { name: 'Chest 4', lvl: '20 – 80 %', consist: '4.0 – 5.0 %' },
+                    { name: 'Chest 8', lvl: '50 – 60 %', consist: '3.0 – 3.5 %' },
+                    { name: 'Chest 7', lvl: '80 %',      consist: '2.0 – 2.5 %' }
+                ],
+                chestsL2: [
+                    { name: 'Chest 3', lvl: '20 – 80 %', consist: '4.0 – 5.0 %' },
+                    { name: 'Chest 5', lvl: '50 – 60 %', consist: '3.0 – 3.5 %' },
+                    { name: 'Chest 6', lvl: '80 %',      consist: '2.0 – 2.5 %' }
+                ],
+                speedByThick: [
+                    { key: '1.6', label: '1.6 mm', l1: 25, l2: 24 },
+                    { key: '2.0', label: '2.0 mm', l1: 25, l2: 24 },
+                    { key: '2.2', label: '2.2 mm', l1: 25, l2: 22 },
+                    { key: '2.5', label: '2.5 mm', l1: 24, l2: 22 },
+                    { key: '3.0', label: '3.0 mm', l1: 21, l2: 19 },
+                    { key: '3.2', label: '3.2 mm', l1: 21, l2: 14 },
+                    { key: '3.5', label: '3.5 mm', l1: 18, l2: 14 },
+                    { key: '4.0', label: '4.0 mm', l1: 16, l2: 14 },
+                    { key: '4.5', label: '4.5 mm', l1: 14, l2: 12 },
+                    { key: '5.0', label: '5.0 mm', l1: 12, l2: 10 },
+                    { key: '6.0', label: '6.0 mm', l1: 10, l2: 10 },
+                    { key: '6.5', label: '> 6.0 mm', l1: 10, l2: 10 }
+                ],
+                l1SpeedTable: {
+                    8:  { cc: '15.20', a10: '17.50', a1: '13.45', fb: '48' },
+                    10: { cc: '19.25', a10: '23.85', a1: '17.13', fb: '50' },
+                    12: { cc: '23.40', a10: '29.55', a1: '20.44', fb: '40' },
+                    13: { cc: '25.30', a10: '37.90', a1: '21.98', fb: '45' },
+                    14: { cc: '27.30', a10: '34.00', a1: '23.72', fb: '50' },
+                    15: { cc: '29.30', a10: '37.50', a1: '25.75', fb: '55' },
+                    16: { cc: '31.40', a10: '41.50', a1: '27.37', fb: '60' },
+                    18: { cc: '35.00', a10: '52.50', a1: '30.45', fb: '60' },
+                    19: { cc: '37.20', a10: '48.90', a1: '32.35', fb: '60' },
+                    21: { cc: '41.50', a10: '61.90', a1: '35.90', fb: '65' },
+                    23: { cc: '45.80', a10: '57.50', a1: '39.55', fb: '65' },
+                    24: { cc: '47.30', a10: '70.00', a1: '40.60', fb: '70' },
+                    25: { cc: '49.00', a10: '69.00', a1: '42.52', fb: '70' }
+                },
+                l2SpeedTable: {
+                    10: { cc: '11.00', wb: '27.00', fb: '30', sw: '2.30' },
+                    12: { cc: '13.00', wb: '36.00', fb: '35', sw: '2.50' },
+                    13: { cc: '14.10', wb: '35.00', fb: '30', sw: '2.50' },
+                    14: { cc: '15.10', wb: '36.00', fb: '50', sw: '2.60' },
+                    19: { cc: '20.50', wb: '51.00', fb: '55', sw: '3.80' },
+                    20: { cc: '21.30', wb: '53.00', fb: '50', sw: '3.80' },
+                    22: { cc: '23.60', wb: '59.70', fb: '50', sw: '4.00' },
+                    23: { cc: '24.70', wb: '61.60', fb: '55', sw: '4.10' },
+                    24: { cc: '25.60', wb: '64.00', fb: '65', sw: '4.20' },
+                    26: { cc: '26.35', wb: '69.00', fb: '70', sw: '4.40' }
+                }
+            },
+            hotpress: {
+                l1: {
+                    '1.6': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25 },
+                    '1.8': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25 },
+                    '2.0': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 160, t3: 30, pu: 25 },
+                    '2.2': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 180, t3: 30, pu: 25 },
+                    '2.5': { p1: 200, p2: 100, p3: 170, t1: 30, t2: 220, t3: 30, pu: 25 },
+                    '3.0': { p1: 190, p2: 90,  p3: 170, t1: 30, t2: 280, t3: 30, pu: 25 },
+                    '3.2': { p1: 190, p2: 90,  p3: 160, t1: 30, t2: 300, t3: 30, pu: 25 },
+                    '3.5': { p1: 180, p2: 80,  p3: 160, t1: 35, t2: 350, t3: 40, pu: 25 },
+                    '3.8': { p1: 180, p2: 80,  p3: 150, t1: 35, t2: 400, t3: 40, pu: 25 },
+                    '4.0': { p1: 170, p2: 70,  p3: 150, t1: 35, t2: 440, t3: 40, pu: 25 },
+                    '4.5': { p1: 170, p2: 60,  p3: 140, t1: 36, t2: 450, t3: 40, pu: 25 },
+                    '4.8': { p1: 170, p2: 60,  p3: 140, t1: 35, t2: 500, t3: 40, pu: 25 },
+                    '5.0': { p1: 170, p2: 55,  p3: 120, t1: 40, t2: 560, t3: 40, pu: 25 },
+                    '5.5': { p1: 160, p2: 55,  p3: 120, t1: 40, t2: 600, t3: 40, pu: 25 },
+                    '6.0': { p1: 160, p2: 50,  p3: 100, t1: 40, t2: 650, t3: 40, pu: 25 }
+                },
+                l2: {
+                    '1.6': { p1: 240, p2: 190, p3: 220, t1: 30, t2: 140, t3: 30, pu: 23 },
+                    '1.8': { p1: 230, p2: 190, p3: 210, t1: 30, t2: 150, t3: 30, pu: 23 },
+                    '2.0': { p1: 230, p2: 180, p3: 210, t1: 30, t2: 160, t3: 30, pu: 23 },
+                    '2.2': { p1: 230, p2: 180, p3: 200, t1: 30, t2: 180, t3: 30, pu: 23 },
+                    '2.5': { p1: 220, p2: 170, p3: 190, t1: 30, t2: 220, t3: 30, pu: 23 },
+                    '3.0': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 280, t3: 30, pu: 23 },
+                    '3.2': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 300, t3: 30, pu: 23 },
+                    '3.5': { p1: 200, p2: 150, p3: 160, t1: 35, t2: 350, t3: 40, pu: 23 },
+                    '3.8': { p1: 190, p2: 150, p3: 160, t1: 35, t2: 400, t3: 40, pu: 23 },
+                    '4.0': { p1: 190, p2: 140, p3: 150, t1: 35, t2: 440, t3: 40, pu: 23 },
+                    '4.5': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 450, t3: 40, pu: 23 },
+                    '4.8': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 500, t3: 40, pu: 23 },
+                    '5.0': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 550, t3: 40, pu: 23 },
+                    '5.5': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 600, t3: 40, pu: 23 },
+                    '6.0': { p1: 160, p2: 100, p3: 140, t1: 40, t2: 650, t3: 40, pu: 23 }
+                }
+            },
+            oven: {
+                stdBadge: 'STD 09/05/69',
+                contactNote: 'หันด้านตะแกรง\nออกนอก 2 ด้าน',
+                humidSpecLabel: 'ห้องอบชื้น (80°C | 85% RH | ไอน้ำ 4 bar)',
+                waAlertText: '* ใช้อบร้อนไม่เกิน 7 ห้อง',
+                nonFlatHeatTime: '60/40/30/50',
+                nonFlatHeatTotal: '3 ชม.',
+                nonFlatHumidTime: '3 ชม. 30 นาที',
+                special: {
+                    auto_4x8_thin:   { label: "ลูกค้ารถยนต์ (4'x8') ≤ 2.5 mm", sheets: 3, temp: '160/160/155/145', heatTime: '60/50/40/30', heatTotal: '3 ชม.', humidL1: '5 ชม.', humidL2: '5 ชม.' },
+                    auto_4x8_thick:  { label: "ลูกค้ารถยนต์ (4'x8') > 2.5 mm", sheets: 3, temp: '160/160/155/145', heatTime: '60/50/40/30', heatTotal: '3 ชม.', humidL1: '5 ชม. 30 นาที', humidL2: '5 ชม. 30 นาที' },
+                    auto_small:      { label: "ลูกค้ารถยนต์ (4'x4'-6')", sheets: 3, temp: '160/160/155/145', heatTime: '60/50/40/30', heatTotal: '3 ชม.', humidL1: '5 ชม.', humidL2: '5 ชม.' },
+                    glass_std:       { label: "พรเทพ/Glass (4'x5'-8')", sheets: 3, temp: '165/160/155/145', heatTime: '140/30/10/10', heatTotal: '3 ชม. 10 นาที', humidL1: '6 ชม. 30 นาที (Line 1)', humidL2: '7 ชม. (Line 2)' },
+                    glass_small:     { label: "พรเทพ/Glass (≤1150x4510)", sheets: 3, temp: '165/160/155/145', heatTime: '140/30/10/10', heatTotal: '3 ชม. 10 นาที', humidL1: '6 ชม. (Line 1)', humidL2: '6 ชม. 30 นาที (Line 2)' },
+                    wa_30:           { label: "งาน WA (4'x8') ≤ 3.0 mm", sheets: 3, temp: '169/167/169/145', heatTime: '120/10/120/20', heatTotal: '4 ชม. 30 นาที', humidL1: '5 ชม. 30 นาที', humidL2: '5 ชม. 30 นาที' },
+                    wa_35:           { label: "งาน WA (4'x8') 3.2 – 3.5 mm", sheets: 3, temp: '169/167/169/145', heatTime: '150/10/120/20', heatTotal: '5 ชม.', humidL1: '5 ชม. 30 นาที', humidL2: '5 ชม. 30 นาที' },
+                    wa_thick:        { label: "งาน WA (4'x8') > 3.5 mm", sheets: 3, temp: '169/167/169/145', heatTime: '150/10/120/20', heatTotal: '5 ชม.', humidL1: '6 ชม. 30 นาที', humidL2: '6 ชม. 30 นาที' }
+                },
+                normalByThick: [
+                    { label: '1.6 – 1.8 mm', maxT: 1.8, sheets: 6, temp: '155/155/155/145', heatTime: 'ไม่ต้องอบร้อน', heatTotal: 'ไม่ต้องอบร้อน', humid: '5 ชม. 30 นาที' },
+                    { label: '2.0 mm',       maxT: 2.0, sheets: 5, temp: '155/155/155/145', heatTime: 'ไม่ต้องอบร้อน', heatTotal: 'ไม่ต้องอบร้อน', humid: '5 ชม. 30 นาที' },
+                    { label: '2.2 mm',       maxT: 2.2, sheets: 4, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '6 ชม.' },
+                    { label: '2.5 – 3.0 mm', maxT: 3.0, sheets: 4, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '6 ชม. 30 นาที' },
+                    { label: '3.2 – 3.5 mm', maxT: 3.5, sheets: 3, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '6 ชม.' },
+                    { label: '4.0 – 4.5 mm', maxT: 4.5, sheets: 3, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '6 ชม. 30 นาที' },
+                    { label: '5.0 – 6.0 mm', maxT: 6.0, sheets: 2, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '5 ชม. 30 นาที' },
+                    { label: '> 6.0 mm',     maxT: 99,  sheets: 1, temp: '160/160/155/145', heatTime: '60/50/40/30',   heatTotal: '3 ชม.',        humid: '4 ชม. 30 นาที' }
+                ]
+            }
+        };
+
+        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v1';
+        let appData = loadLocalCache();
+        let selectedThickness = 2.0;
+        let selectedLine = 1;
+        let isAdminMode = false;
+        let lastSyncedStr = '';
+
+        function loadLocalCache() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_PARAMS));
+        }
+
+        function setSyncIndicator(state, text) {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-status-text');
+            dot.className = `sync-dot ${state}`;
+            label.innerText = text;
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            toast.innerText = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        // =========================================================================
+        // เชื่อมต่อ GOOGLE SHEETS (ดึงข้อมูลล่าสุด / บันทึกข้อมูลขึ้น Cloud)
+        // =========================================================================
+        function isCloudConfigured() {
+            return GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('https://script.google.com/');
+        }
+
+        async function syncFromCloud(manualTrigger = false) {
+            if (!isCloudConfigured()) {
+                setSyncIndicator('offline', 'ยังไม่ใส่ URL Google Sheets (โหมดออฟไลน์)');
+                return;
+            }
+            if (isAdminMode && !manualTrigger) return; // ไม่ดึงข้อมูลมาทับระหว่างกำลังพิมพ์แก้
+
+            if (manualTrigger) setSyncIndicator('syncing', 'กำลังดึงข้อมูลล่าสุด...');
+
+            try {
+                const res = await fetch(`${GAS_WEBAPP_URL}?t=${Date.now()}`, { method: 'GET' });
+                const json = await res.json();
+
+                if (json.status === 'ok' && json.data) {
+                    const isNewUpdate = (json.updatedAt && json.updatedAt !== lastSyncedStr);
+                    appData = json.data;
+                    lastSyncedStr = json.updatedAt || '';
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+
+                    if (isAdminMode) {
+                        renderAdminForms();
+                    } else {
+                        updateDashboard();
+                    }
+
+                    setSyncIndicator('online', `ONLINE • อัปเดตล่าสุด ${lastSyncedStr}`);
+                    if (manualTrigger) showToast('🔄 ซิงก์ข้อมูลล่าสุดจาก Google Sheets แล้ว');
+                } else if (json.status === 'empty') {
+                    // ยังไม่เคยบันทึกขึ้น Sheet -> ส่งค่าเริ่มต้นขึ้นไปสร้างครั้งแรกอัตโนมัติ
+                    await pushToCloud(appData, false);
+                }
+            } catch (err) {
+                console.error('Sync error:', err);
+                setSyncIndicator('offline', 'OFFLINE • ใช้ข้อมูลล่าสุดในเครื่อง');
+                if (manualTrigger) showToast('⚠️ ไม่สามารถเชื่อมต่อ Google Sheets ได้');
+            }
+        }
+
+        async function pushToCloud(payloadData, notifyUser = true) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payloadData));
+
+            if (!isCloudConfigured()) {
+                if (notifyUser) showToast('💾 บันทึกในเครื่องแล้ว (กรุณาใส่ URL Google Sheets เพื่อซิงก์ทุกเครื่อง)');
+                return;
+            }
+
+            const saveBtn = document.getElementById('btn-save-cloud');
+            if (saveBtn) saveBtn.disabled = true;
+            setSyncIndicator('syncing', 'กำลังส่งข้อมูลขึ้น Google Sheets...');
+
+            try {
+                const res = await fetch(GAS_WEBAPP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ data: payloadData })
+                });
+                const json = await res.json();
+                if (json.status === 'ok') {
+                    lastSyncedStr = json.updatedAt || '';
+                    setSyncIndicator('online', `ONLINE • อัปเดตล่าสุด ${lastSyncedStr}`);
+                    if (notifyUser) showToast('☁️ บันทึกสำเร็จ! มือถือทุกเครื่องจะอัปเดตตามทันที');
+                } else {
+                    throw new Error(json.message || 'Save failed');
+                }
+            } catch (err) {
+                console.error('Push error:', err);
+                setSyncIndicator('offline', 'บันทึกไม่สำเร็จ (ตรวจสอบสิทธิ์ Web App)');
+                if (notifyUser) showToast('❌ ส่งข้อมูลไม่สำเร็จ กรุณาเช็กสิทธิ์ Apps Script');
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        // =========================================================================
+        // สลับโหมดหน้าแสดงผลหลัก <-> หน้าแก้ไขค่ามาตรฐาน
+        // =========================================================================
+        function toggleMode() {
+            isAdminMode = !isAdminMode;
+            const opView = document.getElementById('view-operator');
+            const adView = document.getElementById('view-admin');
+            const btn = document.getElementById('btn-toggle-mode');
+            const title = document.getElementById('header-title');
+
+            if (isAdminMode) {
+                renderAdminForms();
+                opView.classList.add('hidden');
+                adView.classList.remove('hidden');
+                btn.innerText = '👁️ กลับหน้าแสดงผลหลัก';
+                btn.classList.add('editing');
+                title.innerText = 'แก้ไขตารางค่าเดินเครื่องมาตรฐาน';
+            } else {
+                opView.classList.remove('hidden');
+                adView.classList.add('hidden');
+                btn.innerText = '⚙️ แก้ไขค่ามาตรฐาน';
+                btn.classList.remove('editing');
+                title.innerText = 'ค่าเดินเครื่องมาตรฐานตามความหนา';
+                updateDashboard();
+            }
+        }
+
+        function switchAdminTab(panelName, btnEl) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            btnEl.classList.add('active');
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${panelName}`).classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // ควบคุมหน้าแสดงผลหลัก (OPERATOR VIEW)
+        // =========================================================================
+        document.querySelectorAll('.thick-pill').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.thick-pill').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedThickness = parseFloat(this.getAttribute('data-val'));
+                updateDashboard();
+            });
+        });
+
+        function setLine(lineNum) {
+            selectedLine = lineNum;
+            document.getElementById('btn-line-1').classList.toggle('active', lineNum === 1);
+            document.getElementById('btn-line-2').classList.toggle('active', lineNum === 2);
+            updateDashboard();
+        }
+
+        function filterDepartment() {
+            const dept = document.getElementById('dept-filter').value;
+            document.querySelectorAll('#view-operator .station-card').forEach(card => {
+                if (dept === 'all' || card.getAttribute('data-dept') === dept) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function findNearestSpeedRow(tableObj, targetSpeed) {
+            if (tableObj[targetSpeed]) return tableObj[targetSpeed];
+            const keys = Object.keys(tableObj).map(Number).sort((a, b) => a - b);
+            let bestKey = keys[0];
+            for (const k of keys) {
+                if (k <= targetSpeed) bestKey = k;
+            }
+            return tableObj[bestKey];
+        }
+
+        function updateDashboard() {
+            const t = selectedThickness;
+            const thickKey = (t > 6.0) ? '6.5' : t.toFixed(1);
+            const thickText = (t > 6.0) ? '> 6.0 mm' : `${t.toFixed(1)} mm`;
+            document.getElementById('badge-selected-spec').innerText = `${thickText} • Line ${selectedLine}`;
+
+            // ================= 1. DEFIBRATOR =================
+            const dCfg = appData.defib;
+            const dsMatch = dCfg.dsByThick.find(row => t <= row.maxT) || dCfg.dsByThick[dCfg.dsByThick.length - 1];
+            document.getElementById('val-defib-ds').innerText = dsMatch.val;
+            document.getElementById('val-defib-steam').innerText = dCfg.steamPressure;
+            document.getElementById('val-defib-pre-lvl').innerText = dCfg.preheaterLvl;
+            document.getElementById('val-defib-pre-temp').innerText = dCfg.preheaterTemp;
+            document.getElementById('val-defib-c3-lvl').innerText = dCfg.chestLvl;
+            document.getElementById('val-defib-c3-consist').innerText = dCfg.chestConsist;
+
+            const chestTitleEl = document.getElementById('title-defib-chest');
+            if (selectedLine === 1) {
+                document.getElementById('title-defib').innerText = '1. Defibrator (D3)';
+                document.getElementById('badge-defib-line').innerText = 'LINE 1';
+                document.getElementById('val-defib-chipbin').innerText = dCfg.chipbinL1;
+                if (chestTitleEl) chestTitleEl.innerText = 'Chest 4';
+            } else {
+                document.getElementById('title-defib').innerText = '1. Defibrator (D1/D2)';
+                document.getElementById('badge-defib-line').innerText = 'LINE 2';
+                document.getElementById('val-defib-chipbin').innerHTML = `${dCfg.chipbinL2_d1}<br>${dCfg.chipbinL2_d2}`;
+                if (chestTitleEl) chestTitleEl.innerText = 'Chest 3';
+            }
+
+            // ================= 2. FORMING =================
+            const fCfg = appData.forming;
+            const wetThickness = (t * Number(fCfg.wetMult || 5.0)).toFixed(1);
+            document.getElementById('val-form-wetsheet').innerText = `~ ${wetThickness}`;
+
+            const formBadge = document.querySelector('[data-dept="forming"] .status-badge');
+            if (formBadge) formBadge.innerText = `LINE ${selectedLine}`;
+
+            const speedRow = fCfg.speedByThick.find(r => r.key === thickKey) || fCfg.speedByThick[1];
+            const formSpeed = (selectedLine === 1) ? Number(speedRow.l1) : Number(speedRow.l2);
+            document.getElementById('val-form-speed').innerText = formSpeed;
+
+            if (selectedLine === 1) {
+                const l1 = findNearestSpeedRow(fCfg.l1SpeedTable, formSpeed);
+                document.getElementById('title-forming').innerText = '2. Forming (Line 1)';
+                document.getElementById('title-form-chests').innerText = 'Chest (Line 1)';
+                document.getElementById('tbody-form-chests').innerHTML = fCfg.chestsL1.map(c =>
+                    `<tr><td>${c.name}</td><td>${c.lvl}</td><td style="color:var(--brand-blue);">${c.consist}</td></tr>`
+                ).join('');
+
+                document.getElementById('title-form-speeds').innerText = 'ค่าควบคุมสำหรับ Line 1';
+                document.getElementById('grid-form-specific').innerHTML = `
+                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l1.cc} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed A1.0</div><div class="m-val highlight">${l1.a10} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed A1</div><div class="m-val highlight">${l1.a1} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l1.fb} %</div></div>
+                `;
+            } else {
+                const l2 = findNearestSpeedRow(fCfg.l2SpeedTable, formSpeed);
+                document.getElementById('title-forming').innerText = '2. Forming (Line 2)';
+                document.getElementById('title-form-chests').innerText = 'Chest (Line 2)';
+                document.getElementById('tbody-form-chests').innerHTML = fCfg.chestsL2.map(c =>
+                    `<tr><td>${c.name}</td><td>${c.lvl}</td><td style="color:var(--brand-blue);">${c.consist}</td></tr>`
+                ).join('');
+
+                document.getElementById('title-form-speeds').innerText = 'ค่าควบคุมสำหรับ Line 2';
+                document.getElementById('grid-form-specific').innerHTML = `
+                    <div class="metric-item"><div class="m-label">Speed Cross Cutter</div><div class="m-val highlight">${l2.cc} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed WB1.1</div><div class="m-val highlight">${l2.wb} %</div></div>
+                    <div class="metric-item"><div class="m-label">Speed Flab Broke</div><div class="m-val highlight">${l2.fb} %</div></div>
+                    <div class="metric-item"><div class="m-label">Suction Wire</div><div class="m-val highlight">${l2.sw} %</div></div>
+                `;
+            }
+
+            // ================= 3. HOT PRESS =================
+            document.getElementById('badge-hp-line').innerText = `LINE ${selectedLine}`;
+            const lookupKey = (t > 6.0) ? '6.0' : t.toFixed(1);
+            const hpTable = (selectedLine === 1) ? appData.hotpress.l1 : appData.hotpress.l2;
+            const hpData = hpTable[lookupKey] || hpTable['2.0'];
+            const totalHpTime = Number(hpData.t1) + Number(hpData.t2) + Number(hpData.t3) + Number(hpData.pu);
+
+            if (selectedLine === 1) {
+                document.getElementById('title-hotpress').innerText = '3. Hot Press (Line 1)';
+                document.getElementById('lbl-hp-p1').innerText = 'G2';
+                document.getElementById('lbl-hp-p2').innerText = 'G3';
+                document.getElementById('lbl-hp-p3').innerText = 'G4';
+                document.getElementById('title-hp-steps').innerText = 'เวลาอัดร้อน (Line 1)';
+                document.getElementById('lbl-hp-t1').innerText = 'Tr1';
+                document.getElementById('lbl-hp-t2').innerText = 'Tr2';
+                document.getElementById('lbl-hp-t3').innerText = 'Tr3';
+            } else {
+                document.getElementById('title-hotpress').innerText = '3. Hot Press (Line 2)';
+                document.getElementById('lbl-hp-p1').innerText = 'P4';
+                document.getElementById('lbl-hp-p2').innerText = 'P5';
+                document.getElementById('lbl-hp-p3').innerText = 'P6';
+                document.getElementById('title-hp-steps').innerText = 'เวลาอัดร้อน (Line 2)';
+                document.getElementById('lbl-hp-t1').innerText = 'T1';
+                document.getElementById('lbl-hp-t2').innerText = 'T2';
+                document.getElementById('lbl-hp-t3').innerText = 'T3';
+            }
+
+            document.getElementById('val-hp-g2').innerText = `${hpData.p1} bar`;
+            document.getElementById('val-hp-g3').innerText = `${hpData.p2} bar`;
+            document.getElementById('val-hp-g4').innerText = `${hpData.p3} bar`;
+            document.getElementById('val-hp-t1').innerText = `${hpData.t1} s`;
+            document.getElementById('val-hp-t2').innerText = `${hpData.t2} s`;
+            document.getElementById('val-hp-t3').innerText = `${hpData.t3} s`;
+            document.getElementById('val-hp-pressup').innerText = `${hpData.pu} s`;
+            document.getElementById('val-hp-total').innerText = `${totalHpTime} s`;
+
+            // ================= 4. TIPPLE & ห้องอบร้อน/ชื้น =================
+            const oCfg = appData.oven;
+            document.getElementById('badge-oven-std').innerText = oCfg.stdBadge;
+            document.getElementById('val-oven-contact').innerText = oCfg.contactNote;
+            document.getElementById('lbl-humid-spec').innerText = oCfg.humidSpecLabel;
+            document.getElementById('oven-alert-note').innerText = oCfg.waAlertText;
+
+            const cond = document.getElementById('oven-cond').value;
+            const flat = document.getElementById('oven-flat').value;
+
+            let sheets = 5;
+            let heatTemp = '160/160/155/145';
+            let heatTime = '60/50/40/30';
+            let heatTotal = '3 ชม.';
+            let humidTime = '6 ชม.';
+            let showOvenAlert = false;
+
+            if (cond !== 'normal') {
+                let spKey = cond;
+                if (cond === 'auto_4x8') spKey = (t <= 2.5) ? 'auto_4x8_thin' : 'auto_4x8_thick';
+                else if (cond === 'wa') {
+                    showOvenAlert = true;
+                    spKey = (t <= 3.0) ? 'wa_30' : ((t <= 3.5) ? 'wa_35' : 'wa_thick');
+                }
+                const sp = oCfg.special[spKey];
+                sheets = sp.sheets;
+                heatTemp = sp.temp;
+                heatTime = sp.heatTime;
+                heatTotal = sp.heatTotal;
+                humidTime = (selectedLine === 1) ? sp.humidL1 : sp.humidL2;
+            } else {
+                const nm = oCfg.normalByThick.find(r => t <= r.maxT) || oCfg.normalByThick[oCfg.normalByThick.length - 1];
+                sheets = nm.sheets;
+                heatTemp = nm.temp;
+                heatTime = nm.heatTime;
+                heatTotal = nm.heatTotal;
+                humidTime = nm.humid;
+            }
+
+            if (flat === 'non_flat') {
+                heatTime = oCfg.nonFlatHeatTime;
+                heatTotal = oCfg.nonFlatHeatTotal;
+                humidTime = oCfg.nonFlatHumidTime;
+            }
+
+            document.getElementById('val-wagon-sheets').innerText = sheets;
+            document.getElementById('val-humid-info').innerText = `เวลาอบชื้น: ${humidTime}`;
+            document.getElementById('oven-alert-note').style.display = showOvenAlert ? 'block' : 'none';
+
+            const tableContainer = document.getElementById('heat-table-container');
+            const totalBadge = document.getElementById('val-heat-total');
+
+            if (heatTime.includes('ไม่ต้องอบร้อน')) {
+                totalBadge.innerText = 'ไม่ต้องอบร้อน';
+                tableContainer.innerHTML = `<div class="m-val" style="margin-top:6px;">ไม่ต้องอบร้อน (ข้ามไปอบชื้น)</div>`;
+            } else {
+                const temps = heatTemp.split('/');
+                const times = heatTime.split('/');
+                totalBadge.innerText = `รวม ${heatTotal}`;
+                tableContainer.innerHTML = `
+                    <table class="heat-table">
+                        <tr>
+                            <td>Temp (°C)</td>
+                            <td>${temps[0] || '-'}</td>
+                            <td>${temps[1] || '-'}</td>
+                            <td>${temps[2] || '-'}</td>
+                            <td>${temps[3] || '-'}</td>
+                        </tr>
+                        <tr>
+                            <td>Time (นาที)</td>
+                            <td>${times[0] || '-'}</td>
+                            <td>${times[1] || '-'}</td>
+                            <td>${times[2] || '-'}</td>
+                            <td>${times[3] || '-'}</td>
+                        </tr>
+                    </table>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // สร้างตารางกรอกแก้ไขข้อมูลทั้งหมด (ADMIN EDITOR RENDERER)
+        // =========================================================================
+        function renderAdminForms() {
+            const d = appData.defib;
+            const defibConstRows = [
+                { id: 'defib-steam', label: 'Steam Pressure', val: d.steamPressure },
+                { id: 'defib-chip1', label: 'Level Chipbin (Line 1 - D3)', val: d.chipbinL1 },
+                { id: 'defib-chip2a', label: 'Level Chipbin (Line 2 - D1)', val: d.chipbinL2_d1 },
+                { id: 'defib-chip2b', label: 'Level Chipbin (Line 2 - D2)', val: d.chipbinL2_d2 },
+                { id: 'defib-prelvl', label: 'Level Preheater', val: d.preheaterLvl },
+                { id: 'defib-pretemp', label: 'Temp Preheater', val: d.preheaterTemp },
+                { id: 'defib-clvl', label: 'Chest 3/4 Level', val: d.chestLvl },
+                { id: 'defib-ccon', label: 'Chest 3/4 % Consist', val: d.chestConsist }
+            ];
+            document.getElementById('edit-defib-const').innerHTML = defibConstRows.map(r => `
+                <tr>
+                    <td class="row-key" style="text-align:left;">${r.label}</td>
+                    <td><input type="text" class="cell-input left" id="${r.id}" value="${r.val}"></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('edit-defib-ds').innerHTML = d.dsByThick.map((r, i) => `
+                <tr>
+                    <td class="row-key">${r.label}</td>
+                    <td><input type="text" class="cell-input" id="defib-ds-${i}" value="${r.val}"></td>
+                </tr>
+            `).join('');
+
+            const f = appData.forming;
+            document.getElementById('inp-wet-mult').value = f.wetMult;
+            document.getElementById('edit-form-chest1').innerHTML = f.chestsL1.map((c, i) => `
+                <tr>
+                    <td class="row-key">${c.name}</td>
+                    <td><input type="text" class="cell-input" id="fc1-lvl-${i}" value="${c.lvl}"></td>
+                    <td><input type="text" class="cell-input" id="fc1-con-${i}" value="${c.consist}"></td>
+                </tr>
+            `).join('');
+            document.getElementById('edit-form-chest2').innerHTML = f.chestsL2.map((c, i) => `
+                <tr>
+                    <td class="row-key">${c.name}</td>
+                    <td><input type="text" class="cell-input" id="fc2-lvl-${i}" value="${c.lvl}"></td>
+                    <td><input type="text" class="cell-input" id="fc2-con-${i}" value="${c.consist}"></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('edit-form-thick-speed').innerHTML = f.speedByThick.map((r, i) => `
+                <tr>
+                    <td class="row-key">${r.label}</td>
+                    <td><input type="number" class="cell-input" id="fts-l1-${i}" value="${r.l1}"></td>
+                    <td><input type="number" class="cell-input" id="fts-l2-${i}" value="${r.l2}"></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('edit-form-l1-table').innerHTML = Object.keys(f.l1SpeedTable).sort((a,b)=>a-b).map(sp => {
+                const row = f.l1SpeedTable[sp];
+                return `
+                    <tr>
+                        <td class="row-key">${sp}</td>
+                        <td><input type="text" class="cell-input" id="fl1-cc-${sp}" value="${row.cc}"></td>
+                        <td><input type="text" class="cell-input" id="fl1-a10-${sp}" value="${row.a10}"></td>
+                        <td><input type="text" class="cell-input" id="fl1-a1-${sp}" value="${row.a1}"></td>
+                        <td><input type="text" class="cell-input" id="fl1-fb-${sp}" value="${row.fb}"></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('edit-form-l2-table').innerHTML = Object.keys(f.l2SpeedTable).sort((a,b)=>a-b).map(sp => {
+                const row = f.l2SpeedTable[sp];
+                return `
+                    <tr>
+                        <td class="row-key">${sp}</td>
+                        <td><input type="text" class="cell-input" id="fl2-cc-${sp}" value="${row.cc}"></td>
+                        <td><input type="text" class="cell-input" id="fl2-wb-${sp}" value="${row.wb}"></td>
+                        <td><input type="text" class="cell-input" id="fl2-fb-${sp}" value="${row.fb}"></td>
+                        <td><input type="text" class="cell-input" id="fl2-sw-${sp}" value="${row.sw}"></td>
+                    </tr>
+                `;
+            }).join('');
+
+            const hpKeys = Object.keys(appData.hotpress.l1).sort((a,b)=>parseFloat(a)-parseFloat(b));
+            document.getElementById('edit-hp-l1').innerHTML = hpKeys.map(k => {
+                const r = appData.hotpress.l1[k];
+                return `
+                    <tr>
+                        <td class="row-key">${k} mm</td>
+                        <td><input type="number" class="cell-input" id="hp1-p1-${k}" value="${r.p1}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-p2-${k}" value="${r.p2}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-p3-${k}" value="${r.p3}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-t1-${k}" value="${r.t1}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-t2-${k}" value="${r.t2}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-t3-${k}" value="${r.t3}"></td>
+                        <td><input type="number" class="cell-input" id="hp1-pu-${k}" value="${r.pu}"></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('edit-hp-l2').innerHTML = hpKeys.map(k => {
+                const r = appData.hotpress.l2[k];
+                return `
+                    <tr>
+                        <td class="row-key">${k} mm</td>
+                        <td><input type="number" class="cell-input" id="hp2-p1-${k}" value="${r.p1}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-p2-${k}" value="${r.p2}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-p3-${k}" value="${r.p3}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-t1-${k}" value="${r.t1}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-t2-${k}" value="${r.t2}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-t3-${k}" value="${r.t3}"></td>
+                        <td><input type="number" class="cell-input" id="hp2-pu-${k}" value="${r.pu}"></td>
+                    </tr>
+                `;
+            }).join('');
+
+            const o = appData.oven;
+            const ovenConstRows = [
+                { id: 'ov-badge', label: 'ป้ายมาตรฐาน (Badge)', val: o.stdBadge },
+                { id: 'ov-humid-spec', label: 'หัวข้อสเปกห้องอบชื้น', val: o.humidSpecLabel },
+                { id: 'ov-wa-alert', label: 'ข้อความแจ้งเตือนงาน WA', val: o.waAlertText },
+                { id: 'ov-nf-ht', label: 'ไม่เน้นบอร์ดไม่โก่ง: เวลาอบร้อน 4 ช่วง', val: o.nonFlatHeatTime },
+                { id: 'ov-nf-htot', label: 'ไม่เน้นบอร์ดไม่โก่ง: เวลารวมอบร้อน', val: o.nonFlatHeatTotal },
+                { id: 'ov-nf-hum', label: 'ไม่เน้นบอร์ดไม่โก่ง: เวลาอบชื้น', val: o.nonFlatHumidTime }
+            ];
+            document.getElementById('edit-oven-const').innerHTML = ovenConstRows.map(r => `
+                <tr>
+                    <td class="row-key" style="text-align:left;">${r.label}</td>
+                    <td><input type="text" class="cell-input left" id="${r.id}" value="${r.val}"></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('edit-oven-special').innerHTML = Object.keys(o.special).map(k => {
+                const r = o.special[k];
+                return `
+                    <tr>
+                        <td class="row-key" style="text-align:left;">${r.label}</td>
+                        <td><input type="number" class="cell-input" id="ovs-sh-${k}" value="${r.sheets}"></td>
+                        <td><input type="text" class="cell-input" id="ovs-tp-${k}" value="${r.temp}"></td>
+                        <td><input type="text" class="cell-input" id="ovs-ht-${k}" value="${r.heatTime}"></td>
+                        <td><input type="text" class="cell-input" id="ovs-htot-${k}" value="${r.heatTotal}"></td>
+                        <td><input type="text" class="cell-input" id="ovs-hl1-${k}" value="${r.humidL1}"></td>
+                        <td><input type="text" class="cell-input" id="ovs-hl2-${k}" value="${r.humidL2}"></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('edit-oven-normal').innerHTML = o.normalByThick.map((r, i) => `
+                <tr>
+                    <td class="row-key">${r.label}</td>
+                    <td><input type="number" class="cell-input" id="ovn-sh-${i}" value="${r.sheets}"></td>
+                    <td><input type="text" class="cell-input" id="ovn-tp-${i}" value="${r.temp}"></td>
+                    <td><input type="text" class="cell-input" id="ovn-ht-${i}" value="${r.heatTime}"></td>
+                    <td><input type="text" class="cell-input" id="ovn-htot-${i}" value="${r.heatTotal}"></td>
+                    <td><input type="text" class="cell-input" id="ovn-hum-${i}" value="${r.humid}"></td>
+                </tr>
+            `).join('');
+        }
+
+        // =========================================================================
+        // รวบรวมค่าจากหน้าแก้ไขแล้วบันทึกลง GOOGLE SHEETS + LOCALSTORAGE
+        // =========================================================================
+        function collectFormValues() {
+            appData.defib.steamPressure = document.getElementById('defib-steam').value;
+            appData.defib.chipbinL1 = document.getElementById('defib-chip1').value;
+            appData.defib.chipbinL2_d1 = document.getElementById('defib-chip2a').value;
+            appData.defib.chipbinL2_d2 = document.getElementById('defib-chip2b').value;
+            appData.defib.preheaterLvl = document.getElementById('defib-prelvl').value;
+            appData.defib.preheaterTemp = document.getElementById('defib-pretemp').value;
+            appData.defib.chestLvl = document.getElementById('defib-clvl').value;
+            appData.defib.chestConsist = document.getElementById('defib-ccon').value;
+            appData.defib.dsByThick.forEach((r, i) => {
+                r.val = document.getElementById(`defib-ds-${i}`).value;
+            });
+
+            appData.forming.wetMult = parseFloat(document.getElementById('inp-wet-mult').value) || 5.0;
+            appData.forming.chestsL1.forEach((c, i) => {
+                c.lvl = document.getElementById(`fc1-lvl-${i}`).value;
+                c.consist = document.getElementById(`fc1-con-${i}`).value;
+            });
+            appData.forming.chestsL2.forEach((c, i) => {
+                c.lvl = document.getElementById(`fc2-lvl-${i}`).value;
+                c.consist = document.getElementById(`fc2-con-${i}`).value;
+            });
+            appData.forming.speedByThick.forEach((r, i) => {
+                r.l1 = Number(document.getElementById(`fts-l1-${i}`).value);
+                r.l2 = Number(document.getElementById(`fts-l2-${i}`).value);
+            });
+            Object.keys(appData.forming.l1SpeedTable).forEach(sp => {
+                appData.forming.l1SpeedTable[sp] = {
+                    cc: document.getElementById(`fl1-cc-${sp}`).value,
+                    a10: document.getElementById(`fl1-a10-${sp}`).value,
+                    a1: document.getElementById(`fl1-a1-${sp}`).value,
+                    fb: document.getElementById(`fl1-fb-${sp}`).value
+                };
+            });
+            Object.keys(appData.forming.l2SpeedTable).forEach(sp => {
+                appData.forming.l2SpeedTable[sp] = {
+                    cc: document.getElementById(`fl2-cc-${sp}`).value,
+                    wb: document.getElementById(`fl2-wb-${sp}`).value,
+                    fb: document.getElementById(`fl2-fb-${sp}`).value,
+                    sw: document.getElementById(`fl2-sw-${sp}`).value
+                };
+            });
+
+            Object.keys(appData.hotpress.l1).forEach(k => {
+                appData.hotpress.l1[k] = {
+                    p1: Number(document.getElementById(`hp1-p1-${k}`).value),
+                    p2: Number(document.getElementById(`hp1-p2-${k}`).value),
+                    p3: Number(document.getElementById(`hp1-p3-${k}`).value),
+                    t1: Number(document.getElementById(`hp1-t1-${k}`).value),
+                    t2: Number(document.getElementById(`hp1-t2-${k}`).value),
+                    t3: Number(document.getElementById(`hp1-t3-${k}`).value),
+                    pu: Number(document.getElementById(`hp1-pu-${k}`).value)
+                };
+                appData.hotpress.l2[k] = {
+                    p1: Number(document.getElementById(`hp2-p1-${k}`).value),
+                    p2: Number(document.getElementById(`hp2-p2-${k}`).value),
+                    p3: Number(document.getElementById(`hp2-p3-${k}`).value),
+                    t1: Number(document.getElementById(`hp2-t1-${k}`).value),
+                    t2: Number(document.getElementById(`hp2-t2-${k}`).value),
+                    t3: Number(document.getElementById(`hp2-t3-${k}`).value),
+                    pu: Number(document.getElementById(`hp2-pu-${k}`).value)
+                };
+            });
+
+            appData.oven.stdBadge = document.getElementById('ov-badge').value;
+            appData.oven.humidSpecLabel = document.getElementById('ov-humid-spec').value;
+            appData.oven.waAlertText = document.getElementById('ov-wa-alert').value;
+            appData.oven.nonFlatHeatTime = document.getElementById('ov-nf-ht').value;
+            appData.oven.nonFlatHeatTotal = document.getElementById('ov-nf-htot').value;
+            appData.oven.nonFlatHumidTime = document.getElementById('ov-nf-hum').value;
+
+            Object.keys(appData.oven.special).forEach(k => {
+                appData.oven.special[k].sheets = Number(document.getElementById(`ovs-sh-${k}`).value);
+                appData.oven.special[k].temp = document.getElementById(`ovs-tp-${k}`).value;
+                appData.oven.special[k].heatTime = document.getElementById(`ovs-ht-${k}`).value;
+                appData.oven.special[k].heatTotal = document.getElementById(`ovs-htot-${k}`).value;
+                appData.oven.special[k].humidL1 = document.getElementById(`ovs-hl1-${k}`).value;
+                appData.oven.special[k].humidL2 = document.getElementById(`ovs-hl2-${k}`).value;
+            });
+
+            appData.oven.normalByThick.forEach((r, i) => {
+                r.sheets = Number(document.getElementById(`ovn-sh-${i}`).value);
+                r.temp = document.getElementById(`ovn-tp-${i}`).value;
+                r.heatTime = document.getElementById(`ovn-ht-${i}`).value;
+                r.heatTotal = document.getElementById(`ovn-htot-${i}`).value;
+                r.humid = document.getElementById(`ovn-hum-${i}`).value;
+            });
+        }
+
+        async function saveAdminChanges() {
+            collectFormValues();
+            updateDashboard();
+            await pushToCloud(appData, true);
+        }
+
+        function exportConfigJSON() {
+            collectFormValues();
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `operate-standard-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importConfigJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.defib && imported.forming && imported.hotpress && imported.oven) {
+                        appData = imported;
+                        renderAdminForms();
+                        updateDashboard();
+                        await pushToCloud(appData, true);
+                    } else {
+                        alert('รูปแบบไฟล์ไม่ถูกต้อง');
+                    }
+                } catch (err) {
+                    alert('ไม่สามารถอ่านไฟล์ JSON ได้');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function resetToDefault() {
+            if (!confirm('ต้องการล้างค่าที่แก้ไขทั้งหมดและคืนค่ากลับเป็นค่ามาตรฐานเริ่มต้น (บน Google Sheets ด้วย) ใช่หรือไม่?')) return;
+            appData = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
+            renderAdminForms();
+            updateDashboard();
+            await pushToCloud(appData, true);
+        }
+
+        // เริ่มต้นโหลดข้อมูลและตั้งเวลาซิงก์อัตโนมัติทุก 15 วินาที
+        updateDashboard();
+        syncFromCloud(false);
+        setInterval(() => syncFromCloud(false), 15000);
+    </script>
+</body>
+</html>
