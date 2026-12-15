@@ -536,7 +536,7 @@
         .edit-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 520px;
+            min-width: 560px;
             background: var(--bg-card);
         }
 
@@ -571,7 +571,7 @@
 
         .cell-input {
             width: 100%;
-            min-width: 68px;
+            min-width: 64px;
             padding: 6px 8px;
             border: 1px solid var(--border-mid);
             border-radius: 6px;
@@ -812,6 +812,10 @@
                             <div class="m-label" style="color:var(--brand-navy);">Total Time</div>
                             <div class="m-val highlight" id="val-hp-total">-</div>
                         </div>
+                        <div class="metric-item full">
+                            <div class="m-label">Temp Outlet</div>
+                            <div class="m-val highlight" id="val-hp-temp-outlet">-</div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1019,7 +1023,7 @@
             <div class="admin-panel hidden" id="panel-hotpress">
                 <div class="station-card">
                     <div class="card-header">
-                        <div class="card-title">3.1 ตาราง Hot Press — Line 1 (G2, G3, G4, Tr1–Tr3)</div>
+                        <div class="card-title">3.1 ตาราง Hot Press — Line 1 (G2, G3, G4, Tr1–Tr3, Temp Outlet)</div>
                         <span class="status-badge">LINE 1</span>
                     </div>
                     <div class="table-scroll" style="margin-bottom:16px;">
@@ -1034,6 +1038,7 @@
                                     <th>Tr2 (s)</th>
                                     <th>Tr3 (s)</th>
                                     <th>Press up (s)</th>
+                                    <th>Temp Outlet (°C)</th>
                                 </tr>
                             </thead>
                             <tbody id="edit-hp-l1"></tbody>
@@ -1041,7 +1046,7 @@
                     </div>
 
                     <div class="section-divider">
-                        <div class="section-subtitle">3.2 ตาราง Hot Press — Line 2 (P4, P5, P6, T1–T3)</div>
+                        <div class="section-subtitle">3.2 ตาราง Hot Press — Line 2 (P4, P5, P6, T1–T3, Temp Outlet)</div>
                         <div class="table-scroll">
                             <table class="edit-table">
                                 <thead>
@@ -1054,6 +1059,7 @@
                                         <th>T2 (s)</th>
                                         <th>T3 (s)</th>
                                         <th>Press up (s)</th>
+                                        <th>Temp Outlet (°C)</th>
                                     </tr>
                                 </thead>
                                 <tbody id="edit-hp-l2"></tbody>
@@ -1131,7 +1137,7 @@
         // =========================================================================
         const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3boz4ngMMSiPpvjoUuzuUOlheNJE8n4-AnQkTIUrOHL0iVl2PBcDAAXfQEZGucfE0/exec';
         const ADMIN_PIN = '1234'; // <--- ตั้งรหัสให้ตรงกับใน Apps Script
-        
+
         // =========================================================================
         // ฐานข้อมูลค่าเริ่มต้น (DEFAULT STANDARD PARAMETERS)
         // =========================================================================
@@ -1213,43 +1219,42 @@
             },
             hotpress: {
                 l1: {
-                    '1.6': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25 },
-                    '1.8': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25 },
-                    '2.0': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 160, t3: 30, pu: 25 },
-                    '2.2': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 180, t3: 30, pu: 25 },
-                    '2.5': { p1: 200, p2: 100, p3: 170, t1: 30, t2: 220, t3: 30, pu: 25 },
-                    '3.0': { p1: 190, p2: 90,  p3: 170, t1: 30, t2: 280, t3: 30, pu: 25 },
-                    '3.2': { p1: 190, p2: 90,  p3: 160, t1: 30, t2: 300, t3: 30, pu: 25 },
-                    '3.5': { p1: 180, p2: 80,  p3: 160, t1: 35, t2: 350, t3: 40, pu: 25 },
-                    '3.8': { p1: 180, p2: 80,  p3: 150, t1: 35, t2: 400, t3: 40, pu: 25 },
-                    '4.0': { p1: 170, p2: 70,  p3: 150, t1: 35, t2: 440, t3: 40, pu: 25 },
-                    '4.5': { p1: 170, p2: 60,  p3: 140, t1: 36, t2: 450, t3: 40, pu: 25 },
-                    '4.8': { p1: 170, p2: 60,  p3: 140, t1: 35, t2: 500, t3: 40, pu: 25 },
-                    '5.0': { p1: 170, p2: 55,  p3: 120, t1: 40, t2: 560, t3: 40, pu: 25 },
-                    '5.5': { p1: 160, p2: 55,  p3: 120, t1: 40, t2: 600, t3: 40, pu: 25 },
-                    '6.0': { p1: 160, p2: 50,  p3: 100, t1: 40, t2: 650, t3: 40, pu: 25 }
+                    '1.6': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25, to: 185 },
+                    '1.8': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25, to: 185 },
+                    '2.0': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 160, t3: 30, pu: 25, to: 185 },
+                    '2.2': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 180, t3: 30, pu: 25, to: 185 },
+                    '2.5': { p1: 200, p2: 100, p3: 170, t1: 30, t2: 220, t3: 30, pu: 25, to: 185 },
+                    '3.0': { p1: 190, p2: 90,  p3: 170, t1: 30, t2: 280, t3: 30, pu: 25, to: 185 },
+                    '3.2': { p1: 190, p2: 90,  p3: 160, t1: 30, t2: 300, t3: 30, pu: 25, to: 185 },
+                    '3.5': { p1: 180, p2: 80,  p3: 160, t1: 35, t2: 350, t3: 40, pu: 25, to: 185 },
+                    '3.8': { p1: 180, p2: 80,  p3: 150, t1: 35, t2: 400, t3: 40, pu: 25, to: 185 },
+                    '4.0': { p1: 170, p2: 70,  p3: 150, t1: 35, t2: 440, t3: 40, pu: 25, to: 185 },
+                    '4.5': { p1: 170, p2: 60,  p3: 140, t1: 36, t2: 450, t3: 40, pu: 25, to: 185 },
+                    '4.8': { p1: 170, p2: 60,  p3: 140, t1: 35, t2: 500, t3: 40, pu: 25, to: 185 },
+                    '5.0': { p1: 170, p2: 55,  p3: 120, t1: 40, t2: 560, t3: 40, pu: 25, to: 185 },
+                    '5.5': { p1: 160, p2: 55,  p3: 120, t1: 40, t2: 600, t3: 40, pu: 25, to: 185 },
+                    '6.0': { p1: 160, p2: 50,  p3: 100, t1: 40, t2: 650, t3: 40, pu: 25, to: 185 }
                 },
                 l2: {
-                    '1.6': { p1: 240, p2: 190, p3: 220, t1: 30, t2: 140, t3: 30, pu: 23 },
-                    '1.8': { p1: 230, p2: 190, p3: 210, t1: 30, t2: 150, t3: 30, pu: 23 },
-                    '2.0': { p1: 230, p2: 180, p3: 210, t1: 30, t2: 160, t3: 30, pu: 23 },
-                    '2.2': { p1: 230, p2: 180, p3: 200, t1: 30, t2: 180, t3: 30, pu: 23 },
-                    '2.5': { p1: 220, p2: 170, p3: 190, t1: 30, t2: 220, t3: 30, pu: 23 },
-                    '3.0': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 280, t3: 30, pu: 23 },
-                    '3.2': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 300, t3: 30, pu: 23 },
-                    '3.5': { p1: 200, p2: 150, p3: 160, t1: 35, t2: 350, t3: 40, pu: 23 },
-                    '3.8': { p1: 190, p2: 150, p3: 160, t1: 35, t2: 400, t3: 40, pu: 23 },
-                    '4.0': { p1: 190, p2: 140, p3: 150, t1: 35, t2: 440, t3: 40, pu: 23 },
-                    '4.5': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 450, t3: 40, pu: 23 },
-                    '4.8': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 500, t3: 40, pu: 23 },
-                    '5.0': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 550, t3: 40, pu: 23 },
-                    '5.5': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 600, t3: 40, pu: 23 },
-                    '6.0': { p1: 160, p2: 100, p3: 140, t1: 40, t2: 650, t3: 40, pu: 23 }
+                    '1.6': { p1: 240, p2: 190, p3: 220, t1: 30, t2: 140, t3: 30, pu: 23, to: 185 },
+                    '1.8': { p1: 230, p2: 190, p3: 210, t1: 30, t2: 150, t3: 30, pu: 23, to: 185 },
+                    '2.0': { p1: 230, p2: 180, p3: 210, t1: 30, t2: 160, t3: 30, pu: 23, to: 185 },
+                    '2.2': { p1: 230, p2: 180, p3: 200, t1: 30, t2: 180, t3: 30, pu: 23, to: 185 },
+                    '2.5': { p1: 220, p2: 170, p3: 190, t1: 30, t2: 220, t3: 30, pu: 23, to: 185 },
+                    '3.0': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 280, t3: 30, pu: 23, to: 185 },
+                    '3.2': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 300, t3: 30, pu: 23, to: 185 },
+                    '3.5': { p1: 200, p2: 150, p3: 160, t1: 35, t2: 350, t3: 40, pu: 23, to: 185 },
+                    '3.8': { p1: 190, p2: 150, p3: 160, t1: 35, t2: 400, t3: 40, pu: 23, to: 185 },
+                    '4.0': { p1: 190, p2: 140, p3: 150, t1: 35, t2: 440, t3: 40, pu: 23, to: 185 },
+                    '4.5': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 450, t3: 40, pu: 23, to: 185 },
+                    '4.8': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 500, t3: 40, pu: 23, to: 185 },
+                    '5.0': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 550, t3: 40, pu: 23, to: 185 },
+                    '5.5': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 600, t3: 40, pu: 23, to: 185 },
+                    '6.0': { p1: 160, p2: 100, p3: 140, t1: 40, t2: 650, t3: 40, pu: 23, to: 185 }
                 }
             },
             oven: {
                 stdBadge: 'STD 09/05/69',
-                contactNote: 'หันด้านตะแกรง\nออกนอก 2 ด้าน',
                 humidSpecLabel: 'ห้องอบชื้น (80°C | 85% RH | ไอน้ำ 4 bar)',
                 waAlertText: '* ใช้อบร้อนไม่เกิน 7 ห้อง',
                 nonFlatHeatTime: '60/40/30/50',
@@ -1278,19 +1283,33 @@
             }
         };
 
-        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v1';
+        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v2';
         let appData = loadLocalCache();
         let selectedThickness = 2.0;
         let selectedLine = 1;
         let isAdminMode = false;
         let lastSyncedStr = '';
 
+        function ensureSchemaDefaults(data) {
+            if (!data.hotpress) data.hotpress = JSON.parse(JSON.stringify(DEFAULT_PARAMS.hotpress));
+            ['l1', 'l2'].forEach(line => {
+                Object.keys(DEFAULT_PARAMS.hotpress[line]).forEach(k => {
+                    if (!data.hotpress[line][k]) {
+                        data.hotpress[line][k] = { ...DEFAULT_PARAMS.hotpress[line][k] };
+                    } else if (data.hotpress[line][k].to === undefined) {
+                        data.hotpress[line][k].to = DEFAULT_PARAMS.hotpress[line][k].to;
+                    }
+                });
+            });
+            return data;
+        }
+
         function loadLocalCache() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) return JSON.parse(saved);
+                if (saved) return ensureSchemaDefaults(JSON.parse(saved));
             } catch (e) {}
-            return JSON.parse(JSON.stringify(DEFAULT_PARAMS));
+            return ensureSchemaDefaults(JSON.parse(JSON.stringify(DEFAULT_PARAMS)));
         }
 
         function setSyncIndicator(state, text) {
@@ -1332,7 +1351,7 @@
                 const json = await res.json();
 
                 if (json.status === 'ok' && json.data) {
-                    appData = json.data;
+                    appData = ensureSchemaDefaults(json.data);
                     lastSyncedStr = json.updatedAt || '';
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 
@@ -1398,9 +1417,9 @@
             const btn = document.getElementById('btn-toggle-mode');
             const title = document.getElementById('header-title');
 
-        if (!isAdminMode) {
+            if (!isAdminMode) {
                 const inputPin = prompt('กรุณากรอกรหัสผ่านเพื่อแก้ไขค่ามาตรฐาน:');
-                if (inputPin === null) return; // กดยกเลิก
+                if (inputPin === null) return;
                 if (inputPin !== ADMIN_PIN) {
                     alert('❌ รหัสผ่านไม่ถูกต้อง');
                     return;
@@ -1578,6 +1597,7 @@
             document.getElementById('val-hp-t3').innerHTML = `${hpData.t3} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-pressup').innerHTML = `${hpData.pu} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-temp-outlet').innerHTML = `${hpData.to ?? 185} <span class="m-unit">°C</span>`;
 
             // ================= 4. TIPPLE =================
             const oCfg = appData.oven;
@@ -1751,6 +1771,7 @@
                         <td><input type="number" class="cell-input" id="hp1-t2-${k}" value="${r.t2}"></td>
                         <td><input type="number" class="cell-input" id="hp1-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp1-pu-${k}" value="${r.pu}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-to-${k}" value="${r.to ?? 185}"></td>
                     </tr>
                 `;
             }).join('');
@@ -1767,6 +1788,7 @@
                         <td><input type="number" class="cell-input" id="hp2-t2-${k}" value="${r.t2}"></td>
                         <td><input type="number" class="cell-input" id="hp2-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp2-pu-${k}" value="${r.pu}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-to-${k}" value="${r.to ?? 185}"></td>
                     </tr>
                 `;
             }).join('');
@@ -1868,7 +1890,8 @@
                     t1: Number(document.getElementById(`hp1-t1-${k}`).value),
                     t2: Number(document.getElementById(`hp1-t2-${k}`).value),
                     t3: Number(document.getElementById(`hp1-t3-${k}`).value),
-                    pu: Number(document.getElementById(`hp1-pu-${k}`).value)
+                    pu: Number(document.getElementById(`hp1-pu-${k}`).value),
+                    to: document.getElementById(`hp1-to-${k}`).value
                 };
                 appData.hotpress.l2[k] = {
                     p1: Number(document.getElementById(`hp2-p1-${k}`).value),
@@ -1877,7 +1900,8 @@
                     t1: Number(document.getElementById(`hp2-t1-${k}`).value),
                     t2: Number(document.getElementById(`hp2-t2-${k}`).value),
                     t3: Number(document.getElementById(`hp2-t3-${k}`).value),
-                    pu: Number(document.getElementById(`hp2-pu-${k}`).value)
+                    pu: Number(document.getElementById(`hp2-pu-${k}`).value),
+                    to: document.getElementById(`hp2-to-${k}`).value
                 };
             });
 
@@ -1931,7 +1955,7 @@
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (imported.defib && imported.forming && imported.hotpress && imported.oven) {
-                        appData = imported;
+                        appData = ensureSchemaDefaults(imported);
                         renderAdminForms();
                         updateDashboard();
                         await pushToCloud(appData, true);
@@ -1948,7 +1972,7 @@
 
         async function resetToDefault() {
             if (!confirm('ต้องการล้างค่าที่แก้ไขทั้งหมดและคืนค่ากลับเป็นค่ามาตรฐานเริ่มต้น (บน Google Sheets ด้วย) ใช่หรือไม่?')) return;
-            appData = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
+            appData = ensureSchemaDefaults(JSON.parse(JSON.stringify(DEFAULT_PARAMS)));
             renderAdminForms();
             updateDashboard();
             await pushToCloud(appData, true);
