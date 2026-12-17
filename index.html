@@ -341,6 +341,25 @@
             margin-left: 2px;
         }
 
+        .grade-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+
+        .grade-note {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
         .chest-table {
             width: 100%;
             border-collapse: collapse;
@@ -645,6 +664,7 @@
                 </div>
                 <div class="pill-scroll" id="thickness-pills">
                     <button type="button" class="thick-pill" data-val="1.6">1.6 mm</button>
+                    <button type="button" class="thick-pill" data-val="1.8">1.8 mm</button>
                     <button type="button" class="thick-pill active" data-val="2.0">2.0 mm</button>
                     <button type="button" class="thick-pill" data-val="2.2">2.2 mm</button>
                     <button type="button" class="thick-pill" data-val="2.5">2.5 mm</button>
@@ -654,6 +674,7 @@
                     <button type="button" class="thick-pill" data-val="4.0">4.0 mm</button>
                     <button type="button" class="thick-pill" data-val="4.5">4.5 mm</button>
                     <button type="button" class="thick-pill" data-val="5.0">5.0 mm</button>
+                    <button type="button" class="thick-pill" data-val="5.5">5.5 mm</button>
                     <button type="button" class="thick-pill" data-val="6.0">6.0 mm</button>
                     <button type="button" class="thick-pill" data-val="6.5">&gt; 6.0 mm</button>
                 </div>
@@ -771,6 +792,21 @@
                     <span class="status-badge" id="badge-hp-line">LINE 1</span>
                 </div>
 
+                <div class="grade-bar">
+                    <div style="flex:1;">
+                        <div class="m-label" style="margin-bottom:4px;">เกรด / ออเดอร์ (Grade)</div>
+                        <select class="mobile-select" id="hp-grade-select" onchange="updateDashboard()">
+                            <option value="STD">มาตรฐาน (STD)</option>
+                            <option value="AF">AF</option>
+                            <option value="AK">AK</option>
+                            <option value="AV">AV</option>
+                            <option value="WA">W/A</option>
+                            <option value="DARK">สีเข้ม</option>
+                        </select>
+                        <div class="grade-note" id="hp-grade-note">แสดงค่า: STD</div>
+                    </div>
+                </div>
+
                 <div class="section-subtitle">แรงดัน (Pressure)</div>
                 <div class="metric-grid three-col">
                     <div class="metric-item">
@@ -813,7 +849,7 @@
                             <div class="m-val highlight" id="val-hp-total">-</div>
                         </div>
                         <div class="metric-item full">
-                            <div class="m-label">Temp Outlet</div>
+                            <div class="m-label">Temp Outlet (ตัวหน้า / หลัง)</div>
                             <div class="m-val highlight" id="val-hp-temp-outlet">-</div>
                         </div>
                     </div>
@@ -1023,14 +1059,14 @@
             <div class="admin-panel hidden" id="panel-hotpress">
                 <div class="station-card">
                     <div class="card-header">
-                        <div class="card-title">3.1 ตาราง Hot Press — Line 1 (G2, G3, G4, Tr1–Tr3, Temp Outlet)</div>
+                        <div class="card-title">3.1 ตาราง Hot Press — Line 1 (แยกตามความหนา / เกรด)</div>
                         <span class="status-badge">LINE 1</span>
                     </div>
                     <div class="table-scroll" style="margin-bottom:16px;">
                         <table class="edit-table">
                             <thead>
                                 <tr>
-                                    <th>ความหนา</th>
+                                    <th>ความหนา / เกรด</th>
                                     <th>G2 (bar)</th>
                                     <th>G3 (bar)</th>
                                     <th>G4 (bar)</th>
@@ -1177,6 +1213,7 @@
                 ],
                 speedByThick: [
                     { key: '1.6', label: '1.6 mm', l1: 25, l2: 24 },
+                    { key: '1.8', label: '1.8 mm', l1: 25, l2: 24 },
                     { key: '2.0', label: '2.0 mm', l1: 25, l2: 24 },
                     { key: '2.2', label: '2.2 mm', l1: 25, l2: 22 },
                     { key: '2.5', label: '2.5 mm', l1: 24, l2: 22 },
@@ -1186,6 +1223,7 @@
                     { key: '4.0', label: '4.0 mm', l1: 16, l2: 14 },
                     { key: '4.5', label: '4.5 mm', l1: 14, l2: 12 },
                     { key: '5.0', label: '5.0 mm', l1: 12, l2: 10 },
+                    { key: '5.5', label: '5.5 mm', l1: 11, l2: 10 },
                     { key: '6.0', label: '6.0 mm', l1: 10, l2: 10 },
                     { key: '6.5', label: '> 6.0 mm', l1: 10, l2: 10 }
                 ],
@@ -1219,38 +1257,44 @@
             },
             hotpress: {
                 l1: {
-                    '1.6': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25, to: 185 },
-                    '1.8': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 140, t3: 30, pu: 25, to: 185 },
-                    '2.0': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 160, t3: 30, pu: 25, to: 185 },
-                    '2.2': { p1: 220, p2: 110, p3: 180, t1: 30, t2: 180, t3: 30, pu: 25, to: 185 },
-                    '2.5': { p1: 200, p2: 100, p3: 170, t1: 30, t2: 220, t3: 30, pu: 25, to: 185 },
-                    '3.0': { p1: 190, p2: 90,  p3: 170, t1: 30, t2: 280, t3: 30, pu: 25, to: 185 },
-                    '3.2': { p1: 190, p2: 90,  p3: 160, t1: 30, t2: 300, t3: 30, pu: 25, to: 185 },
-                    '3.5': { p1: 180, p2: 80,  p3: 160, t1: 35, t2: 350, t3: 40, pu: 25, to: 185 },
-                    '3.8': { p1: 180, p2: 80,  p3: 150, t1: 35, t2: 400, t3: 40, pu: 25, to: 185 },
-                    '4.0': { p1: 170, p2: 70,  p3: 150, t1: 35, t2: 440, t3: 40, pu: 25, to: 185 },
-                    '4.5': { p1: 170, p2: 60,  p3: 140, t1: 36, t2: 450, t3: 40, pu: 25, to: 185 },
-                    '4.8': { p1: 170, p2: 60,  p3: 140, t1: 35, t2: 500, t3: 40, pu: 25, to: 185 },
-                    '5.0': { p1: 170, p2: 55,  p3: 120, t1: 40, t2: 560, t3: 40, pu: 25, to: 185 },
-                    '5.5': { p1: 160, p2: 55,  p3: 120, t1: 40, t2: 600, t3: 40, pu: 25, to: 185 },
-                    '6.0': { p1: 160, p2: 50,  p3: 100, t1: 40, t2: 650, t3: 40, pu: 25, to: 185 }
+                    '1.6': { p1: 230, p2: 210, p3: 220, t1: '40', t2: '200', t3: '40',    pu: 25, to: '-' },
+                    '1.8': { p1: 230, p2: 160, p3: 200, t1: '35', t2: '220', t3: '30/40', pu: 25, to: '-' },
+                    '2.0': { p1: 230, p2: 155, p3: 200, t1: '40', t2: '200', t3: '30/40', pu: 25, to: '-' },
+                    '2.2_AF': { p1: 220, p2: 90, p3: 130, t1: '30', t2: '220', t3: '30', pu: 25, to: '-' },
+                    '2.5_AF': { p1: 200, p2: 70, p3: 120, t1: '35', t2: '250', t3: '30', pu: 25, to: '-' },
+                    '2.5_AK': { p1: 200, p2: 70, p3: 120, t1: '35', t2: '220', t3: '30', pu: 25, to: '-' },
+                    '2.5_WA': { p1: 190, p2: 65, p3: 130, t1: '15', t2: '500', t3: '30', pu: 25, to: '-' },
+                    '3.0_WA': { p1: 200, p2: 80, p3: 130, t1: '15', t2: '500', t3: '30', pu: 25, to: '-' },
+                    '3.0_AV': { p1: 200, p2: 80, p3: 130, t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
+                    '3.0_AK': { p1: 190, p2: 70, p3: 120, t1: '35', t2: '300', t3: '30', pu: 25, to: '-' },
+                    '3.0_AF': { p1: 180, p2: 70, p3: 140, t1: '35', t2: '270', t3: '40', pu: 25, to: '-' },
+                    '3.2_AK': { p1: 180, p2: 70, p3: 120, t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
+                    '3.5': { p1: 180, p2: 60, p3: 80,  t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
+                    '4.0_AF': { p1: 180, p2: 70, p3: 90, t1: '40', t2: '420', t3: '30', pu: 25, to: '-' },
+                    '4.0_AV': { p1: 180, p2: 50, p3: 70, t1: '40', t2: '500', t3: '30', pu: 25, to: '-' },
+                    '4.5': { p1: 160, p2: 50, p3: 60,  t1: '45', t2: '480', t3: '40', pu: 25, to: '-' },
+                    '4.8': { p1: 150, p2: 50, p3: 60,  t1: '45', t2: '520', t3: '30', pu: 25, to: '-' },
+                    '5.0': { p1: 155, p2: 50, p3: 60,  t1: '45', t2: '650', t3: '30', pu: 25, to: '-' },
+                    '5.0_DARK': { p1: 190, p2: 70, p3: 100, t1: '45', t2: '680', t3: '30', pu: 25, to: '-' },
+                    '5.5': { p1: 160, p2: 55, p3: 70,  t1: '45', t2: '650', t3: '30', pu: 25, to: '-' },
+                    '6.0': { p1: 160, p2: 55, p3: 100, t1: '50', t2: '850', t3: '30', pu: 25, to: '-' }
                 },
                 l2: {
-                    '1.6': { p1: 240, p2: 190, p3: 220, t1: 30, t2: 140, t3: 30, pu: 23, to: 185 },
-                    '1.8': { p1: 230, p2: 190, p3: 210, t1: 30, t2: 150, t3: 30, pu: 23, to: 185 },
-                    '2.0': { p1: 230, p2: 180, p3: 210, t1: 30, t2: 160, t3: 30, pu: 23, to: 185 },
-                    '2.2': { p1: 230, p2: 180, p3: 200, t1: 30, t2: 180, t3: 30, pu: 23, to: 185 },
-                    '2.5': { p1: 220, p2: 170, p3: 190, t1: 30, t2: 220, t3: 30, pu: 23, to: 185 },
-                    '3.0': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 280, t3: 30, pu: 23, to: 185 },
-                    '3.2': { p1: 210, p2: 160, p3: 180, t1: 35, t2: 300, t3: 30, pu: 23, to: 185 },
-                    '3.5': { p1: 200, p2: 150, p3: 160, t1: 35, t2: 350, t3: 40, pu: 23, to: 185 },
-                    '3.8': { p1: 190, p2: 150, p3: 160, t1: 35, t2: 400, t3: 40, pu: 23, to: 185 },
-                    '4.0': { p1: 190, p2: 140, p3: 150, t1: 35, t2: 440, t3: 40, pu: 23, to: 185 },
-                    '4.5': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 450, t3: 40, pu: 23, to: 185 },
-                    '4.8': { p1: 180, p2: 130, p3: 150, t1: 35, t2: 500, t3: 40, pu: 23, to: 185 },
-                    '5.0': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 550, t3: 40, pu: 23, to: 185 },
-                    '5.5': { p1: 170, p2: 120, p3: 140, t1: 40, t2: 600, t3: 40, pu: 23, to: 185 },
-                    '6.0': { p1: 160, p2: 100, p3: 140, t1: 40, t2: 650, t3: 40, pu: 23, to: 185 }
+                    '1.6': { p1: 240, p2: 190, p3: 220, t1: '30', t2: '140', t3: '30', pu: 23, to: '-' },
+                    '1.8': { p1: 230, p2: 190, p3: 210, t1: '30', t2: '150', t3: '30', pu: 23, to: '-' },
+                    '2.0': { p1: 230, p2: 180, p3: 210, t1: '30', t2: '160', t3: '30', pu: 23, to: '-' },
+                    '2.2': { p1: 230, p2: 180, p3: 200, t1: '30', t2: '180', t3: '30', pu: 23, to: '-' },
+                    '2.5': { p1: 220, p2: 170, p3: 190, t1: '30', t2: '220', t3: '30', pu: 23, to: '-' },
+                    '3.0': { p1: 210, p2: 160, p3: 180, t1: '35', t2: '280', t3: '30', pu: 23, to: '-' },
+                    '3.2': { p1: 210, p2: 160, p3: 180, t1: '35', t2: '300', t3: '30', pu: 23, to: '-' },
+                    '3.5': { p1: 200, p2: 150, p3: 160, t1: '35', t2: '350', t3: '40', pu: 23, to: '-' },
+                    '3.8': { p1: 190, p2: 150, p3: 160, t1: '35', t2: '400', t3: '40', pu: 23, to: '-' },
+                    '4.0': { p1: 190, p2: 140, p3: 150, t1: '35', t2: '440', t3: '40', pu: 23, to: '-' },
+                    '4.5': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '450', t3: '40', pu: 23, to: '-' },
+                    '4.8': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '500', t3: '40', pu: 23, to: '-' },
+                    '5.0': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '550', t3: '40', pu: 23, to: '-' },
+                    '5.5': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '600', t3: '40', pu: 23, to: '-' },
+                    '6.0': { p1: 160, p2: 100, p3: 140, t1: '40', t2: '650', t3: '40', pu: 23, to: '-' }
                 }
             },
             oven: {
@@ -1283,7 +1327,7 @@
             }
         };
 
-        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v2';
+        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v4';
         let appData = loadLocalCache();
         let selectedThickness = 2.0;
         let selectedLine = 1;
@@ -1293,6 +1337,7 @@
         function ensureSchemaDefaults(data) {
             if (!data.hotpress) data.hotpress = JSON.parse(JSON.stringify(DEFAULT_PARAMS.hotpress));
             ['l1', 'l2'].forEach(line => {
+                if (!data.hotpress[line]) data.hotpress[line] = JSON.parse(JSON.stringify(DEFAULT_PARAMS.hotpress[line]));
                 Object.keys(DEFAULT_PARAMS.hotpress[line]).forEach(k => {
                     if (!data.hotpress[line][k]) {
                         data.hotpress[line][k] = { ...DEFAULT_PARAMS.hotpress[line][k] };
@@ -1301,6 +1346,16 @@
                     }
                 });
             });
+
+            if (!data.forming) data.forming = JSON.parse(JSON.stringify(DEFAULT_PARAMS.forming));
+            if (Array.isArray(data.forming.speedByThick)) {
+                DEFAULT_PARAMS.forming.speedByThick.forEach(defRow => {
+                    if (!data.forming.speedByThick.some(r => r.key === defRow.key)) {
+                        data.forming.speedByThick.push({ ...defRow });
+                    }
+                });
+                data.forming.speedByThick.sort((a, b) => parseFloat(a.key) - parseFloat(b.key));
+            }
             return data;
         }
 
@@ -1328,6 +1383,40 @@
 
         function formatUnitHtml(str) {
             return String(str).replace(/(bar|°C|%)/gi, '<span class="m-unit">$1</span>');
+        }
+
+        function formatHpKeyLabel(k) {
+            const [t, g] = k.split('_');
+            if (!g) return `${t} mm (STD)`;
+            if (g === 'DARK') return `${t} mm (สีเข้ม)`;
+            if (g === 'WA') return `${t} mm (W/A)`;
+            return `${t} mm (${g})`;
+        }
+
+        function calcTotalTimeDisplay(t1, t2, t3, pu) {
+            const parseNums = val => String(val).split('/').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+            const a1 = parseNums(t1), a2 = parseNums(t2), a3 = parseNums(t3), p = Number(pu) || 0;
+            if (!a1.length || !a2.length || !a3.length) return '-';
+            const minSum = Math.min(...a1) + Math.min(...a2) + Math.min(...a3) + p;
+            const maxSum = Math.max(...a1) + Math.max(...a2) + Math.max(...a3) + p;
+            return (minSum === maxSum) ? `${minSum}` : `${minSum}/${maxSum}`;
+        }
+
+        function resolveHotPressData(hpTable, thickKey, grade) {
+            const gradeKey = `${thickKey}_${grade}`;
+            if (grade !== 'STD' && hpTable[gradeKey]) {
+                return { data: hpTable[gradeKey], matchedLabel: grade === 'DARK' ? 'สีเข้ม' : (grade === 'WA' ? 'W/A' : grade), isExact: true };
+            }
+            if (hpTable[thickKey]) {
+                return { data: hpTable[thickKey], matchedLabel: 'STD', isExact: (grade === 'STD') };
+            }
+            // Fallback กรณีไม่มี STD ตรงตัว (เช่น 2.2, 2.5, 3.0, 3.2, 4.0 ใน Line 1) ให้หยิบเกรดแรกของความหนานั้น
+            const firstMatch = Object.keys(hpTable).find(k => k.startsWith(`${thickKey}_`));
+            if (firstMatch) {
+                const g = firstMatch.split('_')[1];
+                return { data: hpTable[firstMatch], matchedLabel: g === 'DARK' ? 'สีเข้ม' : (g === 'WA' ? 'W/A' : g), isExact: false };
+            }
+            return { data: hpTable['2.0'] || Object.values(hpTable)[0], matchedLabel: 'STD', isExact: false };
         }
 
         // =========================================================================
@@ -1526,7 +1615,7 @@
             const formBadge = document.querySelector('[data-dept="forming"] .status-badge');
             if (formBadge) formBadge.innerText = `LINE ${selectedLine}`;
 
-            const speedRow = fCfg.speedByThick.find(r => r.key === thickKey) || fCfg.speedByThick[1];
+            const speedRow = fCfg.speedByThick.find(r => r.key === thickKey) || fCfg.speedByThick[2];
             const formSpeed = (selectedLine === 1) ? Number(speedRow.l1) : Number(speedRow.l2);
             document.getElementById('val-form-speed').innerText = formSpeed;
 
@@ -1565,9 +1654,15 @@
             // ================= 3. HOT PRESS =================
             document.getElementById('badge-hp-line').innerText = `LINE ${selectedLine}`;
             const lookupKey = (t > 6.0) ? '6.0' : t.toFixed(1);
+            const selectedGrade = document.getElementById('hp-grade-select').value;
             const hpTable = (selectedLine === 1) ? appData.hotpress.l1 : appData.hotpress.l2;
-            const hpData = hpTable[lookupKey] || hpTable['2.0'];
-            const totalHpTime = Number(hpData.t1) + Number(hpData.t2) + Number(hpData.t3) + Number(hpData.pu);
+            const resolved = resolveHotPressData(hpTable, lookupKey, selectedGrade);
+            const hpData = resolved.data;
+            const totalHpTime = calcTotalTimeDisplay(hpData.t1, hpData.t2, hpData.t3, hpData.pu);
+
+            document.getElementById('hp-grade-note').innerText = resolved.isExact
+                ? `แสดงค่าเกรด: ${resolved.matchedLabel}`
+                : `ไม่มีค่าแยกสำหรับเกรดนี้ • แสดงค่า: ${resolved.matchedLabel} แทน`;
 
             if (selectedLine === 1) {
                 document.getElementById('title-hotpress').innerText = '3. Hot Press (Line 1)';
@@ -1597,7 +1692,7 @@
             document.getElementById('val-hp-t3').innerHTML = `${hpData.t3} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-pressup').innerHTML = `${hpData.pu} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
-            document.getElementById('val-hp-temp-outlet').innerHTML = `${hpData.to ?? 185} <span class="m-unit">°C</span>`;
+            document.getElementById('val-hp-temp-outlet').innerHTML = `${hpData.to || '-'} ${hpData.to && hpData.to !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
 
             // ================= 4. TIPPLE =================
             const oCfg = appData.oven;
@@ -1758,37 +1853,43 @@
                 `;
             }).join('');
 
-            const hpKeys = Object.keys(appData.hotpress.l1).sort((a,b)=>parseFloat(a)-parseFloat(b));
-            document.getElementById('edit-hp-l1').innerHTML = hpKeys.map(k => {
+            const sortHpKeys = keys => keys.sort((a, b) => {
+                const ta = parseFloat(a.split('_')[0]), tb = parseFloat(b.split('_')[0]);
+                return ta !== tb ? ta - tb : a.localeCompare(b);
+            });
+
+            const hp1Keys = sortHpKeys(Object.keys(appData.hotpress.l1));
+            document.getElementById('edit-hp-l1').innerHTML = hp1Keys.map(k => {
                 const r = appData.hotpress.l1[k];
                 return `
                     <tr>
-                        <td class="row-key">${k} mm</td>
+                        <td class="row-key" style="text-align:left;">${formatHpKeyLabel(k)}</td>
                         <td><input type="number" class="cell-input" id="hp1-p1-${k}" value="${r.p1}"></td>
                         <td><input type="number" class="cell-input" id="hp1-p2-${k}" value="${r.p2}"></td>
                         <td><input type="number" class="cell-input" id="hp1-p3-${k}" value="${r.p3}"></td>
-                        <td><input type="number" class="cell-input" id="hp1-t1-${k}" value="${r.t1}"></td>
-                        <td><input type="number" class="cell-input" id="hp1-t2-${k}" value="${r.t2}"></td>
-                        <td><input type="number" class="cell-input" id="hp1-t3-${k}" value="${r.t3}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-t1-${k}" value="${r.t1}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-t2-${k}" value="${r.t2}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp1-pu-${k}" value="${r.pu}"></td>
-                        <td><input type="text" class="cell-input" id="hp1-to-${k}" value="${r.to ?? 185}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
             }).join('');
 
-            document.getElementById('edit-hp-l2').innerHTML = hpKeys.map(k => {
+            const hp2Keys = sortHpKeys(Object.keys(appData.hotpress.l2));
+            document.getElementById('edit-hp-l2').innerHTML = hp2Keys.map(k => {
                 const r = appData.hotpress.l2[k];
                 return `
                     <tr>
-                        <td class="row-key">${k} mm</td>
+                        <td class="row-key" style="text-align:left;">${formatHpKeyLabel(k)}</td>
                         <td><input type="number" class="cell-input" id="hp2-p1-${k}" value="${r.p1}"></td>
                         <td><input type="number" class="cell-input" id="hp2-p2-${k}" value="${r.p2}"></td>
                         <td><input type="number" class="cell-input" id="hp2-p3-${k}" value="${r.p3}"></td>
-                        <td><input type="number" class="cell-input" id="hp2-t1-${k}" value="${r.t1}"></td>
-                        <td><input type="number" class="cell-input" id="hp2-t2-${k}" value="${r.t2}"></td>
-                        <td><input type="number" class="cell-input" id="hp2-t3-${k}" value="${r.t3}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-t1-${k}" value="${r.t1}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-t2-${k}" value="${r.t2}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp2-pu-${k}" value="${r.pu}"></td>
-                        <td><input type="text" class="cell-input" id="hp2-to-${k}" value="${r.to ?? 185}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
             }).join('');
@@ -1887,19 +1988,22 @@
                     p1: Number(document.getElementById(`hp1-p1-${k}`).value),
                     p2: Number(document.getElementById(`hp1-p2-${k}`).value),
                     p3: Number(document.getElementById(`hp1-p3-${k}`).value),
-                    t1: Number(document.getElementById(`hp1-t1-${k}`).value),
-                    t2: Number(document.getElementById(`hp1-t2-${k}`).value),
-                    t3: Number(document.getElementById(`hp1-t3-${k}`).value),
+                    t1: document.getElementById(`hp1-t1-${k}`).value,
+                    t2: document.getElementById(`hp1-t2-${k}`).value,
+                    t3: document.getElementById(`hp1-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp1-pu-${k}`).value),
                     to: document.getElementById(`hp1-to-${k}`).value
                 };
+            });
+
+            Object.keys(appData.hotpress.l2).forEach(k => {
                 appData.hotpress.l2[k] = {
                     p1: Number(document.getElementById(`hp2-p1-${k}`).value),
                     p2: Number(document.getElementById(`hp2-p2-${k}`).value),
                     p3: Number(document.getElementById(`hp2-p3-${k}`).value),
-                    t1: Number(document.getElementById(`hp2-t1-${k}`).value),
-                    t2: Number(document.getElementById(`hp2-t2-${k}`).value),
-                    t3: Number(document.getElementById(`hp2-t3-${k}`).value),
+                    t1: document.getElementById(`hp2-t1-${k}`).value,
+                    t2: document.getElementById(`hp2-t2-${k}`).value,
+                    t3: document.getElementById(`hp2-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp2-pu-${k}`).value),
                     to: document.getElementById(`hp2-to-${k}`).value
                 };
