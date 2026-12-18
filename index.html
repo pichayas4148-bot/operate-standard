@@ -1393,6 +1393,16 @@
                 });
                 data.forming.speedByThick.sort((a, b) => parseFloat(a.key) - parseFloat(b.key));
             }
+            if (!data.forming.l1SpeedTable) data.forming.l1SpeedTable = {};
+            if (!data.forming.l2SpeedTable) data.forming.l2SpeedTable = {};
+            for (let sp = 8; sp <= 26; sp++) {
+                if (!data.forming.l1SpeedTable[sp]) {
+                    data.forming.l1SpeedTable[sp] = { ...DEFAULT_PARAMS.forming.l1SpeedTable[sp] };
+                }
+                if (!data.forming.l2SpeedTable[sp]) {
+                    data.forming.l2SpeedTable[sp] = { ...DEFAULT_PARAMS.forming.l2SpeedTable[sp] };
+                }
+            }
             return data;
         }
 
