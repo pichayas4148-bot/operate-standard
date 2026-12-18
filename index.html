@@ -853,8 +853,8 @@
                 </div>
 
                 <div class="section-divider">
-                    <div class="section-subtitle">Temp</div>
-                    <div class="metric-grid three-col">
+                    <div class="section-subtitle">อุณหภูมิ (Temp Outlet)</div>
+                    <div class="metric-grid">
                         <div class="metric-item">
                             <div class="m-label">Tu/T1/T2</div>
                             <div class="m-val highlight" id="val-hp-temp-tu">-</div>
@@ -862,10 +862,6 @@
                         <div class="metric-item">
                             <div class="m-label">T3/Td</div>
                             <div class="m-val highlight" id="val-hp-temp-t3">-</div>
-                        </div>
-                        <div class="metric-item">
-                            <div class="m-label">Temp Outlet</div>
-                            <div class="m-val highlight" id="val-hp-temp-outlet">-</div>
                         </div>
                     </div>
                 </div>
@@ -1091,7 +1087,6 @@
                                     <th>Press up (s)</th>
                                     <th>Tu/T1/T2 (°C)</th>
                                     <th>T3/Td (°C)</th>
-                                    <th>Temp Outlet (°C)</th>
                                 </tr>
                             </thead>
                             <tbody id="edit-hp-l1"></tbody>
@@ -1114,7 +1109,6 @@
                                         <th>Press up (s)</th>
                                         <th>Tu/T1/T2 (°C)</th>
                                         <th>T3/Td (°C)</th>
-                                        <th>Temp Outlet (°C)</th>
                                     </tr>
                                 </thead>
                                 <tbody id="edit-hp-l2"></tbody>
@@ -1249,87 +1243,87 @@
                 ],
                 l1SpeedTable: {
                     8:  { cc: '15.20', a10: '17.50', a1: '13.45', fb: '48' },
-                    9:  { cc: '17.23', a10: '20.68', a1: '15.29', fb: '49' }, // ประมาณค่าระหว่าง 8–10
+                    9:  { cc: '17.23', a10: '20.68', a1: '15.29', fb: '49' },
                     10: { cc: '19.25', a10: '23.85', a1: '17.13', fb: '50' },
-                    11: { cc: '21.33', a10: '26.70', a1: '18.79', fb: '45' }, // ประมาณค่าระหว่าง 10–12
+                    11: { cc: '21.33', a10: '26.70', a1: '18.79', fb: '45' },
                     12: { cc: '23.40', a10: '29.55', a1: '20.44', fb: '40' },
                     13: { cc: '25.30', a10: '37.90', a1: '21.98', fb: '45' },
                     14: { cc: '27.30', a10: '34.00', a1: '23.72', fb: '50' },
                     15: { cc: '29.30', a10: '37.50', a1: '25.75', fb: '55' },
                     16: { cc: '31.40', a10: '41.50', a1: '27.37', fb: '60' },
-                    17: { cc: '33.20', a10: '47.00', a1: '28.91', fb: '60' }, // ประมาณค่าระหว่าง 16–18
+                    17: { cc: '33.20', a10: '47.00', a1: '28.91', fb: '60' },
                     18: { cc: '35.00', a10: '52.50', a1: '30.45', fb: '60' },
                     19: { cc: '37.20', a10: '48.90', a1: '32.35', fb: '60' },
-                    20: { cc: '39.35', a10: '55.40', a1: '34.13', fb: '63' }, // ประมาณค่าระหว่าง 19–21
+                    20: { cc: '39.35', a10: '55.40', a1: '34.13', fb: '63' },
                     21: { cc: '41.50', a10: '61.90', a1: '35.90', fb: '65' },
-                    22: { cc: '43.65', a10: '59.70', a1: '37.73', fb: '65' }, // ประมาณค่าระหว่าง 21–23
+                    22: { cc: '43.65', a10: '59.70', a1: '37.73', fb: '65' },
                     23: { cc: '45.80', a10: '57.50', a1: '39.55', fb: '65' },
                     24: { cc: '47.30', a10: '70.00', a1: '40.60', fb: '70' },
                     25: { cc: '49.00', a10: '69.00', a1: '42.52', fb: '70' },
-                    26: { cc: '50.70', a10: '72.00', a1: '44.44', fb: '70' }  // ประมาณค่าต่อจาก 24–25
+                    26: { cc: '50.70', a10: '72.00', a1: '44.44', fb: '70' }
                 },
                 l2SpeedTable: {
-                    8:  { cc: '9.00',  wb: '21.00', fb: '25', sw: '2.10' }, // ประมาณค่าลดหลั่นจาก 10–12
-                    9:  { cc: '10.00', wb: '24.00', fb: '28', sw: '2.20' }, // ประมาณค่าลดหลั่นจาก 10–12
+                    8:  { cc: '9.00',  wb: '21.00', fb: '25', sw: '2.10' },
+                    9:  { cc: '10.00', wb: '24.00', fb: '28', sw: '2.20' },
                     10: { cc: '11.00', wb: '27.00', fb: '30', sw: '2.30' },
-                    11: { cc: '12.00', wb: '31.50', fb: '33', sw: '2.40' }, // ประมาณค่าระหว่าง 10–12
+                    11: { cc: '12.00', wb: '31.50', fb: '33', sw: '2.40' },
                     12: { cc: '13.00', wb: '36.00', fb: '35', sw: '2.50' },
                     13: { cc: '14.10', wb: '35.00', fb: '30', sw: '2.50' },
                     14: { cc: '15.10', wb: '36.00', fb: '50', sw: '2.60' },
-                    15: { cc: '16.18', wb: '39.00', fb: '51', sw: '2.84' }, // ประมาณค่าระหว่าง 14–19
-                    16: { cc: '17.26', wb: '42.00', fb: '52', sw: '3.08' }, // ประมาณค่าระหว่าง 14–19
-                    17: { cc: '18.34', wb: '45.00', fb: '53', sw: '3.32' }, // ประมาณค่าระหว่าง 14–19
-                    18: { cc: '19.42', wb: '48.00', fb: '54', sw: '3.56' }, // ประมาณค่าระหว่าง 14–19
+                    15: { cc: '16.18', wb: '39.00', fb: '51', sw: '2.84' },
+                    16: { cc: '17.26', wb: '42.00', fb: '52', sw: '3.08' },
+                    17: { cc: '18.34', wb: '45.00', fb: '53', sw: '3.32' },
+                    18: { cc: '19.42', wb: '48.00', fb: '54', sw: '3.56' },
                     19: { cc: '20.50', wb: '51.00', fb: '55', sw: '3.80' },
                     20: { cc: '21.30', wb: '53.00', fb: '50', sw: '3.80' },
-                    21: { cc: '22.45', wb: '56.35', fb: '50', sw: '3.90' }, // ประมาณค่าระหว่าง 20–22
+                    21: { cc: '22.45', wb: '56.35', fb: '50', sw: '3.90' },
                     22: { cc: '23.60', wb: '59.70', fb: '50', sw: '4.00' },
                     23: { cc: '24.70', wb: '61.60', fb: '55', sw: '4.10' },
                     24: { cc: '25.60', wb: '64.00', fb: '65', sw: '4.20' },
-                    25: { cc: '25.98', wb: '66.50', fb: '68', sw: '4.30' }, // ประมาณค่าระหว่าง 24–26
+                    25: { cc: '25.98', wb: '66.50', fb: '68', sw: '4.30' },
                     26: { cc: '26.35', wb: '69.00', fb: '70', sw: '4.40' }
                 }
             },
             hotpress: {
                 l1: {
-                    '1.6':      { p1: 230, p2: 210, p3: 220, t1: '40', t2: '200', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '1.8':      { p1: 230, p2: 160, p3: 200, t1: '35', t2: '220', t3: '30/40', pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '2.0':      { p1: 230, p2: 155, p3: 200, t1: '40', t2: '200', t3: '30/40', pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '2.2_AF':   { p1: 220, p2: 90,  p3: 130, t1: '30', t2: '220', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '2.5_AF':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '250', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '2.5_AK':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '220', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '2.5_WA':   { p1: 190, p2: 65,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.0_WA':   { p1: 200, p2: 80,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.0_AV':   { p1: 200, p2: 80,  p3: 130, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.0_AK':   { p1: 190, p2: 70,  p3: 120, t1: '35', t2: '300', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.0_AF':   { p1: 180, p2: 70,  p3: 140, t1: '35', t2: '270', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.2_AK':   { p1: 180, p2: 70,  p3: 120, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '3.5':      { p1: 180, p2: 60,  p3: 80,  t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '4.0_AF':   { p1: 180, p2: 70,  p3: 90,  t1: '40', t2: '420', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '4.0_AV':   { p1: 180, p2: 50,  p3: 70,  t1: '40', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '4.5':      { p1: 160, p2: 50,  p3: 60,  t1: '45', t2: '480', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '4.8':      { p1: 150, p2: 50,  p3: 60,  t1: '45', t2: '520', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '5.0':      { p1: 155, p2: 50,  p3: 60,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '5.0_DARK': { p1: 190, p2: 70,  p3: 100, t1: '45', t2: '680', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '5.5':      { p1: 160, p2: 55,  p3: 70,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
-                    '6.0':      { p1: 160, p2: 55,  p3: 100, t1: '50', t2: '850', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' }
+                    '1.6':      { p1: 230, p2: 210, p3: 220, t1: '40', t2: '200', t3: '40',    pu: 25, tu: '132', t3d: '128' },
+                    '1.8':      { p1: 230, p2: 160, p3: 200, t1: '35', t2: '220', t3: '30/40', pu: 25, tu: '133', t3d: '130' },
+                    '2.0':      { p1: 230, p2: 155, p3: 200, t1: '40', t2: '200', t3: '30/40', pu: 25, tu: '135', t3d: '132' },
+                    '2.2_AF':   { p1: 220, p2: 90,  p3: 130, t1: '30', t2: '220', t3: '30',    pu: 25, tu: '133', t3d: '130' },
+                    '2.5_AF':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '250', t3: '30',    pu: 25, tu: '135', t3d: '135' },
+                    '2.5_AK':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '220', t3: '30',    pu: 25, tu: '140', t3d: '138' },
+                    '2.5_WA':   { p1: 190, p2: 65,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '128', t3d: '126' },
+                    '3.0_WA':   { p1: 200, p2: 80,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '135', t3d: '132' },
+                    '3.0_AV':   { p1: 200, p2: 80,  p3: 130, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '140', t3d: '138' },
+                    '3.0_AK':   { p1: 190, p2: 70,  p3: 120, t1: '35', t2: '300', t3: '30',    pu: 25, tu: '143', t3d: '140' },
+                    '3.0_AF':   { p1: 180, p2: 70,  p3: 140, t1: '35', t2: '270', t3: '40',    pu: 25, tu: '143', t3d: '140' },
+                    '3.2_AK':   { p1: 180, p2: 70,  p3: 120, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '142', t3d: '140' },
+                    '3.5':      { p1: 180, p2: 60,  p3: 80,  t1: '35', t2: '350', t3: '30',    pu: 25, tu: '144', t3d: '142' },
+                    '4.0_AF':   { p1: 180, p2: 70,  p3: 90,  t1: '40', t2: '420', t3: '30',    pu: 25, tu: '148', t3d: '146' },
+                    '4.0_AV':   { p1: 180, p2: 50,  p3: 70,  t1: '40', t2: '500', t3: '30',    pu: 25, tu: '145', t3d: '143' },
+                    '4.5':      { p1: 160, p2: 50,  p3: 60,  t1: '45', t2: '480', t3: '40',    pu: 25, tu: '148', t3d: '145' },
+                    '4.8':      { p1: 150, p2: 50,  p3: 60,  t1: '45', t2: '520', t3: '30',    pu: 25, tu: '150', t3d: '148' },
+                    '5.0':      { p1: 155, p2: 50,  p3: 60,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '150', t3d: '148' },
+                    '5.0_DARK': { p1: 190, p2: 70,  p3: 100, t1: '45', t2: '680', t3: '30',    pu: 25, tu: '150', t3d: '148' },
+                    '5.5':      { p1: 160, p2: 55,  p3: 70,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '152', t3d: '150' },
+                    '6.0':      { p1: 160, p2: 55,  p3: 100, t1: '50', t2: '850', t3: '30',    pu: 25, tu: '152', t3d: '150' }
                 },
                 l2: {
-                    '1.6': { p1: 220, p2: 215, p3: 220, t1: '50', t2: '70',  t3: '100', pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '1.8': { p1: 220, p2: 200, p3: 220, t1: '40', t2: '180', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '2.0': { p1: 220, p2: 200, p3: 210, t1: '40', t2: '190', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '2.2': { p1: 210, p2: 190, p3: 200, t1: '35', t2: '220', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '2.5': { p1: 200, p2: 140, p3: 190, t1: '35', t2: '250', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '3.0': { p1: 190, p2: 100, p3: 130, t1: '35', t2: '300', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '3.2': { p1: 180, p2: 90,  p3: 120, t1: '35', t2: '350', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '3.5': { p1: 180, p2: 80,  p3: 120, t1: '35', t2: '400', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '3.8': { p1: 190, p2: 150, p3: 160, t1: '35', t2: '400', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '4.0': { p1: 170, p2: 50,  p3: 70,  t1: '40', t2: '520', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '4.5': { p1: 170, p2: 50,  p3: 60,  t1: '45', t2: '600', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '4.8': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '500', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '5.0': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '550', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '5.5': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '600', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
-                    '6.0': { p1: 160, p2: 100, p3: 140, t1: '40', t2: '650', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' }
+                    '1.6': { p1: 220, p2: 215, p3: 220, t1: '50', t2: '70',  t3: '100', pu: 23, tu: '128', t3d: '125' },
+                    '1.8': { p1: 220, p2: 200, p3: 220, t1: '40', t2: '180', t3: '30',  pu: 23, tu: '130', t3d: '125' },
+                    '2.0': { p1: 220, p2: 200, p3: 210, t1: '40', t2: '190', t3: '30',  pu: 23, tu: '132', t3d: '126' },
+                    '2.2': { p1: 210, p2: 190, p3: 200, t1: '35', t2: '220', t3: '30',  pu: 23, tu: '133', t3d: '126' },
+                    '2.5': { p1: 200, p2: 140, p3: 190, t1: '35', t2: '250', t3: '30',  pu: 23, tu: '133', t3d: '126' },
+                    '3.0': { p1: 190, p2: 100, p3: 130, t1: '35', t2: '300', t3: '30',  pu: 23, tu: '135', t3d: '130' },
+                    '3.2': { p1: 180, p2: 90,  p3: 120, t1: '35', t2: '350', t3: '30',  pu: 23, tu: '135', t3d: '130' },
+                    '3.5': { p1: 180, p2: 80,  p3: 120, t1: '35', t2: '400', t3: '30',  pu: 23, tu: '136', t3d: '130' },
+                    '3.8': { p1: 190, p2: 150, p3: 160, t1: '35', t2: '400', t3: '40',  pu: 23, tu: '-',   t3d: '-'   },
+                    '4.0': { p1: 170, p2: 50,  p3: 70,  t1: '40', t2: '520', t3: '30',  pu: 23, tu: '145', t3d: '145' },
+                    '4.5': { p1: 170, p2: 50,  p3: 60,  t1: '45', t2: '600', t3: '30',  pu: 23, tu: '150', t3d: '150' },
+                    '4.8': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '500', t3: '40',  pu: 23, tu: '-',   t3d: '-'   },
+                    '5.0': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '550', t3: '40',  pu: 23, tu: '-',   t3d: '-'   },
+                    '5.5': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '600', t3: '40',  pu: 23, tu: '-',   t3d: '-'   },
+                    '6.0': { p1: 160, p2: 100, p3: 140, t1: '40', t2: '650', t3: '40',  pu: 23, tu: '-',   t3d: '-'   }
                 }
             },
             oven: {
@@ -1362,7 +1356,7 @@
             }
         };
 
-        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v5';
+        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v6';
         let appData = loadLocalCache();
         let selectedThickness = 2.0;
         let selectedLine = 1;
@@ -1377,9 +1371,12 @@
                     if (!data.hotpress[line][k]) {
                         data.hotpress[line][k] = { ...DEFAULT_PARAMS.hotpress[line][k] };
                     } else {
-                        if (data.hotpress[line][k].to === undefined) data.hotpress[line][k].to = '-';
-                        if (data.hotpress[line][k].tu === undefined) data.hotpress[line][k].tu = '-';
-                        if (data.hotpress[line][k].t3d === undefined) data.hotpress[line][k].t3d = '-';
+                        if (data.hotpress[line][k].tu === undefined || data.hotpress[line][k].tu === '-') {
+                            data.hotpress[line][k].tu = DEFAULT_PARAMS.hotpress[line][k].tu;
+                        }
+                        if (data.hotpress[line][k].t3d === undefined || data.hotpress[line][k].t3d === '-') {
+                            data.hotpress[line][k].t3d = DEFAULT_PARAMS.hotpress[line][k].t3d;
+                        }
                     }
                 });
             });
@@ -1393,16 +1390,18 @@
                 });
                 data.forming.speedByThick.sort((a, b) => parseFloat(a.key) - parseFloat(b.key));
             }
+
             if (!data.forming.l1SpeedTable) data.forming.l1SpeedTable = {};
             if (!data.forming.l2SpeedTable) data.forming.l2SpeedTable = {};
             for (let sp = 8; sp <= 26; sp++) {
-                if (!data.forming.l1SpeedTable[sp]) {
+                if (!data.forming.l1SpeedTable[sp] || data.forming.l1SpeedTable[sp].cc === '-') {
                     data.forming.l1SpeedTable[sp] = { ...DEFAULT_PARAMS.forming.l1SpeedTable[sp] };
                 }
-                if (!data.forming.l2SpeedTable[sp]) {
+                if (!data.forming.l2SpeedTable[sp] || data.forming.l2SpeedTable[sp].cc === '-') {
                     data.forming.l2SpeedTable[sp] = { ...DEFAULT_PARAMS.forming.l2SpeedTable[sp] };
                 }
             }
+
             return data;
         }
 
@@ -1615,10 +1614,13 @@
         }
 
         function findNearestSpeedRow(tableObj, targetSpeed) {
-            if (tableObj[targetSpeed]) return tableObj[targetSpeed];
+            const isValid = row => row && row.cc !== undefined && String(row.cc).trim() !== '-' && String(row.cc).trim() !== '';
+            if (isValid(tableObj[targetSpeed])) return tableObj[targetSpeed];
             const keys = Object.keys(tableObj).map(Number).sort((a, b) => a - b);
-            let bestKey = keys[0];
-            for (const k of keys) {
+            const validKeys = keys.filter(k => isValid(tableObj[k]));
+            if (!validKeys.length) return tableObj[keys[0]];
+            let bestKey = validKeys[0];
+            for (const k of validKeys) {
                 if (k <= targetSpeed) bestKey = k;
             }
             return tableObj[bestKey];
@@ -1740,7 +1742,6 @@
             document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-temp-tu').innerHTML = `${hpData.tu || '-'} ${hpData.tu && hpData.tu !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
             document.getElementById('val-hp-temp-t3').innerHTML = `${hpData.t3d || '-'} ${hpData.t3d && hpData.t3d !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
-            document.getElementById('val-hp-temp-outlet').innerHTML = `${hpData.to || '-'} ${hpData.to && hpData.to !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
 
             // ================= 4. TIPPLE =================
             const oCfg = appData.oven;
@@ -1921,7 +1922,6 @@
                         <td><input type="number" class="cell-input" id="hp1-pu-${k}" value="${r.pu}"></td>
                         <td><input type="text" class="cell-input" id="hp1-tu-${k}" value="${r.tu ?? '-'}"></td>
                         <td><input type="text" class="cell-input" id="hp1-t3d-${k}" value="${r.t3d ?? '-'}"></td>
-                        <td><input type="text" class="cell-input" id="hp1-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
             }).join('');
@@ -1941,7 +1941,6 @@
                         <td><input type="number" class="cell-input" id="hp2-pu-${k}" value="${r.pu}"></td>
                         <td><input type="text" class="cell-input" id="hp2-tu-${k}" value="${r.tu ?? '-'}"></td>
                         <td><input type="text" class="cell-input" id="hp2-t3d-${k}" value="${r.t3d ?? '-'}"></td>
-                        <td><input type="text" class="cell-input" id="hp2-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
             }).join('');
@@ -2045,8 +2044,7 @@
                     t3: document.getElementById(`hp1-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp1-pu-${k}`).value),
                     tu: document.getElementById(`hp1-tu-${k}`).value,
-                    t3d: document.getElementById(`hp1-t3d-${k}`).value,
-                    to: document.getElementById(`hp1-to-${k}`).value
+                    t3d: document.getElementById(`hp1-t3d-${k}`).value
                 };
             });
 
@@ -2060,8 +2058,7 @@
                     t3: document.getElementById(`hp2-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp2-pu-${k}`).value),
                     tu: document.getElementById(`hp2-tu-${k}`).value,
-                    t3d: document.getElementById(`hp2-t3d-${k}`).value,
-                    to: document.getElementById(`hp2-to-${k}`).value
+                    t3d: document.getElementById(`hp2-t3d-${k}`).value
                 };
             });
 
