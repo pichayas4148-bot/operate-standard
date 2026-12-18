@@ -849,7 +849,21 @@
                             <div class="m-label" style="color:var(--brand-navy);">Total Time</div>
                             <div class="m-val highlight" id="val-hp-total">-</div>
                         </div>
-                        <div class="metric-item full">
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <div class="section-subtitle">Temp</div>
+                    <div class="metric-grid three-col">
+                        <div class="metric-item">
+                            <div class="m-label">Tu/T1/T2</div>
+                            <div class="m-val highlight" id="val-hp-temp-tu">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="m-label">T3/Td</div>
+                            <div class="m-val highlight" id="val-hp-temp-t3">-</div>
+                        </div>
+                        <div class="metric-item">
                             <div class="m-label">Temp Outlet</div>
                             <div class="m-val highlight" id="val-hp-temp-outlet">-</div>
                         </div>
@@ -1075,6 +1089,8 @@
                                     <th>Tr2 (s)</th>
                                     <th>Tr3 (s)</th>
                                     <th>Press up (s)</th>
+                                    <th>Tu/T1/T2 (°C)</th>
+                                    <th>T3/Td (°C)</th>
                                     <th>Temp Outlet (°C)</th>
                                 </tr>
                             </thead>
@@ -1083,7 +1099,7 @@
                     </div>
 
                     <div class="section-divider">
-                        <div class="section-subtitle">3.2 ตาราง Hot Press — Line 2 (P4, P5, P6, T1–T3, Temp Outlet)</div>
+                        <div class="section-subtitle">3.2 ตาราง Hot Press — Line 2 (P4, P5, P6, T1–T3, Temp)</div>
                         <div class="table-scroll">
                             <table class="edit-table">
                                 <thead>
@@ -1096,6 +1112,8 @@
                                         <th>T2 (s)</th>
                                         <th>T3 (s)</th>
                                         <th>Press up (s)</th>
+                                        <th>Tu/T1/T2 (°C)</th>
+                                        <th>T3/Td (°C)</th>
                                         <th>Temp Outlet (°C)</th>
                                     </tr>
                                 </thead>
@@ -1259,44 +1277,44 @@
             },
             hotpress: {
                 l1: {
-                    '1.6': { p1: 230, p2: 210, p3: 220, t1: '40', t2: '200', t3: '40',    pu: 25, to: '-' },
-                    '1.8': { p1: 230, p2: 160, p3: 200, t1: '35', t2: '220', t3: '30/40', pu: 25, to: '-' },
-                    '2.0': { p1: 230, p2: 155, p3: 200, t1: '40', t2: '200', t3: '30/40', pu: 25, to: '-' },
-                    '2.2_AF': { p1: 220, p2: 90, p3: 130, t1: '30', t2: '220', t3: '30', pu: 25, to: '-' },
-                    '2.5_AF': { p1: 200, p2: 70, p3: 120, t1: '35', t2: '250', t3: '30', pu: 25, to: '-' },
-                    '2.5_AK': { p1: 200, p2: 70, p3: 120, t1: '35', t2: '220', t3: '30', pu: 25, to: '-' },
-                    '2.5_WA': { p1: 190, p2: 65, p3: 130, t1: '15', t2: '500', t3: '30', pu: 25, to: '-' },
-                    '3.0_WA': { p1: 200, p2: 80, p3: 130, t1: '15', t2: '500', t3: '30', pu: 25, to: '-' },
-                    '3.0_AV': { p1: 200, p2: 80, p3: 130, t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
-                    '3.0_AK': { p1: 190, p2: 70, p3: 120, t1: '35', t2: '300', t3: '30', pu: 25, to: '-' },
-                    '3.0_AF': { p1: 180, p2: 70, p3: 140, t1: '35', t2: '270', t3: '40', pu: 25, to: '-' },
-                    '3.2_AK': { p1: 180, p2: 70, p3: 120, t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
-                    '3.5': { p1: 180, p2: 60, p3: 80,  t1: '35', t2: '350', t3: '30', pu: 25, to: '-' },
-                    '4.0_AF': { p1: 180, p2: 70, p3: 90, t1: '40', t2: '420', t3: '30', pu: 25, to: '-' },
-                    '4.0_AV': { p1: 180, p2: 50, p3: 70, t1: '40', t2: '500', t3: '30', pu: 25, to: '-' },
-                    '4.5': { p1: 160, p2: 50, p3: 60,  t1: '45', t2: '480', t3: '40', pu: 25, to: '-' },
-                    '4.8': { p1: 150, p2: 50, p3: 60,  t1: '45', t2: '520', t3: '30', pu: 25, to: '-' },
-                    '5.0': { p1: 155, p2: 50, p3: 60,  t1: '45', t2: '650', t3: '30', pu: 25, to: '-' },
-                    '5.0_DARK': { p1: 190, p2: 70, p3: 100, t1: '45', t2: '680', t3: '30', pu: 25, to: '-' },
-                    '5.5': { p1: 160, p2: 55, p3: 70,  t1: '45', t2: '650', t3: '30', pu: 25, to: '-' },
-                    '6.0': { p1: 160, p2: 55, p3: 100, t1: '50', t2: '850', t3: '30', pu: 25, to: '-' }
+                    '1.6':      { p1: 230, p2: 210, p3: 220, t1: '40', t2: '200', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '1.8':      { p1: 230, p2: 160, p3: 200, t1: '35', t2: '220', t3: '30/40', pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '2.0':      { p1: 230, p2: 155, p3: 200, t1: '40', t2: '200', t3: '30/40', pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '2.2_AF':   { p1: 220, p2: 90,  p3: 130, t1: '30', t2: '220', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '2.5_AF':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '250', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '2.5_AK':   { p1: 200, p2: 70,  p3: 120, t1: '35', t2: '220', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '2.5_WA':   { p1: 190, p2: 65,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.0_WA':   { p1: 200, p2: 80,  p3: 130, t1: '15', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.0_AV':   { p1: 200, p2: 80,  p3: 130, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.0_AK':   { p1: 190, p2: 70,  p3: 120, t1: '35', t2: '300', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.0_AF':   { p1: 180, p2: 70,  p3: 140, t1: '35', t2: '270', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.2_AK':   { p1: 180, p2: 70,  p3: 120, t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '3.5':      { p1: 180, p2: 60,  p3: 80,  t1: '35', t2: '350', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '4.0_AF':   { p1: 180, p2: 70,  p3: 90,  t1: '40', t2: '420', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '4.0_AV':   { p1: 180, p2: 50,  p3: 70,  t1: '40', t2: '500', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '4.5':      { p1: 160, p2: 50,  p3: 60,  t1: '45', t2: '480', t3: '40',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '4.8':      { p1: 150, p2: 50,  p3: 60,  t1: '45', t2: '520', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '5.0':      { p1: 155, p2: 50,  p3: 60,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '5.0_DARK': { p1: 190, p2: 70,  p3: 100, t1: '45', t2: '680', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '5.5':      { p1: 160, p2: 55,  p3: 70,  t1: '45', t2: '650', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' },
+                    '6.0':      { p1: 160, p2: 55,  p3: 100, t1: '50', t2: '850', t3: '30',    pu: 25, tu: '-', t3d: '-', to: '-' }
                 },
                 l2: {
-                    '1.6': { p1: 240, p2: 190, p3: 220, t1: '30', t2: '140', t3: '30', pu: 23, to: '-' },
-                    '1.8': { p1: 230, p2: 190, p3: 210, t1: '30', t2: '150', t3: '30', pu: 23, to: '-' },
-                    '2.0': { p1: 230, p2: 180, p3: 210, t1: '30', t2: '160', t3: '30', pu: 23, to: '-' },
-                    '2.2': { p1: 230, p2: 180, p3: 200, t1: '30', t2: '180', t3: '30', pu: 23, to: '-' },
-                    '2.5': { p1: 220, p2: 170, p3: 190, t1: '30', t2: '220', t3: '30', pu: 23, to: '-' },
-                    '3.0': { p1: 210, p2: 160, p3: 180, t1: '35', t2: '280', t3: '30', pu: 23, to: '-' },
-                    '3.2': { p1: 210, p2: 160, p3: 180, t1: '35', t2: '300', t3: '30', pu: 23, to: '-' },
-                    '3.5': { p1: 200, p2: 150, p3: 160, t1: '35', t2: '350', t3: '40', pu: 23, to: '-' },
-                    '3.8': { p1: 190, p2: 150, p3: 160, t1: '35', t2: '400', t3: '40', pu: 23, to: '-' },
-                    '4.0': { p1: 190, p2: 140, p3: 150, t1: '35', t2: '440', t3: '40', pu: 23, to: '-' },
-                    '4.5': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '450', t3: '40', pu: 23, to: '-' },
-                    '4.8': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '500', t3: '40', pu: 23, to: '-' },
-                    '5.0': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '550', t3: '40', pu: 23, to: '-' },
-                    '5.5': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '600', t3: '40', pu: 23, to: '-' },
-                    '6.0': { p1: 160, p2: 100, p3: 140, t1: '40', t2: '650', t3: '40', pu: 23, to: '-' }
+                    '1.6': { p1: 220, p2: 215, p3: 220, t1: '50', t2: '70',  t3: '100', pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '1.8': { p1: 220, p2: 200, p3: 220, t1: '40', t2: '180', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '2.0': { p1: 220, p2: 200, p3: 210, t1: '40', t2: '190', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '2.2': { p1: 210, p2: 190, p3: 200, t1: '35', t2: '220', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '2.5': { p1: 200, p2: 140, p3: 190, t1: '35', t2: '250', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '3.0': { p1: 190, p2: 100, p3: 130, t1: '35', t2: '300', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '3.2': { p1: 180, p2: 90,  p3: 120, t1: '35', t2: '350', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '3.5': { p1: 180, p2: 80,  p3: 120, t1: '35', t2: '400', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '3.8': { p1: 190, p2: 150, p3: 160, t1: '35', t2: '400', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '4.0': { p1: 170, p2: 50,  p3: 70,  t1: '40', t2: '520', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '4.5': { p1: 170, p2: 50,  p3: 60,  t1: '45', t2: '600', t3: '30',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '4.8': { p1: 180, p2: 130, p3: 150, t1: '35', t2: '500', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '5.0': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '550', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '5.5': { p1: 170, p2: 120, p3: 140, t1: '40', t2: '600', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' },
+                    '6.0': { p1: 160, p2: 100, p3: 140, t1: '40', t2: '650', t3: '40',  pu: 23, tu: '-', t3d: '-', to: '-' }
                 }
             },
             oven: {
@@ -1329,7 +1347,7 @@
             }
         };
 
-        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v4';
+        const STORAGE_KEY = 'operate_dashboard_cloud_cache_v5';
         let appData = loadLocalCache();
         let selectedThickness = 2.0;
         let selectedLine = 1;
@@ -1343,8 +1361,10 @@
                 Object.keys(DEFAULT_PARAMS.hotpress[line]).forEach(k => {
                     if (!data.hotpress[line][k]) {
                         data.hotpress[line][k] = { ...DEFAULT_PARAMS.hotpress[line][k] };
-                    } else if (data.hotpress[line][k].to === undefined) {
-                        data.hotpress[line][k].to = DEFAULT_PARAMS.hotpress[line][k].to;
+                    } else {
+                        if (data.hotpress[line][k].to === undefined) data.hotpress[line][k].to = '-';
+                        if (data.hotpress[line][k].tu === undefined) data.hotpress[line][k].tu = '-';
+                        if (data.hotpress[line][k].t3d === undefined) data.hotpress[line][k].t3d = '-';
                     }
                 });
             });
@@ -1412,7 +1432,6 @@
             if (hpTable[thickKey]) {
                 return { data: hpTable[thickKey], matchedLabel: 'STD', isExact: (grade === 'STD') };
             }
-            // Fallback กรณีไม่มี STD ตรงตัว (เช่น 2.2, 2.5, 3.0, 3.2, 4.0 ใน Line 1) ให้หยิบเกรดแรกของความหนานั้น
             const firstMatch = Object.keys(hpTable).find(k => k.startsWith(`${thickKey}_`));
             if (firstMatch) {
                 const g = firstMatch.split('_')[1];
@@ -1694,6 +1713,8 @@
             document.getElementById('val-hp-t3').innerHTML = `${hpData.t3} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-pressup').innerHTML = `${hpData.pu} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
+            document.getElementById('val-hp-temp-tu').innerHTML = `${hpData.tu || '-'} ${hpData.tu && hpData.tu !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
+            document.getElementById('val-hp-temp-t3').innerHTML = `${hpData.t3d || '-'} ${hpData.t3d && hpData.t3d !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
             document.getElementById('val-hp-temp-outlet').innerHTML = `${hpData.to || '-'} ${hpData.to && hpData.to !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
 
             // ================= 4. TIPPLE =================
@@ -1873,6 +1894,8 @@
                         <td><input type="text" class="cell-input" id="hp1-t2-${k}" value="${r.t2}"></td>
                         <td><input type="text" class="cell-input" id="hp1-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp1-pu-${k}" value="${r.pu}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-tu-${k}" value="${r.tu ?? '-'}"></td>
+                        <td><input type="text" class="cell-input" id="hp1-t3d-${k}" value="${r.t3d ?? '-'}"></td>
                         <td><input type="text" class="cell-input" id="hp1-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
@@ -1891,6 +1914,8 @@
                         <td><input type="text" class="cell-input" id="hp2-t2-${k}" value="${r.t2}"></td>
                         <td><input type="text" class="cell-input" id="hp2-t3-${k}" value="${r.t3}"></td>
                         <td><input type="number" class="cell-input" id="hp2-pu-${k}" value="${r.pu}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-tu-${k}" value="${r.tu ?? '-'}"></td>
+                        <td><input type="text" class="cell-input" id="hp2-t3d-${k}" value="${r.t3d ?? '-'}"></td>
                         <td><input type="text" class="cell-input" id="hp2-to-${k}" value="${r.to ?? '-'}"></td>
                     </tr>
                 `;
@@ -1994,6 +2019,8 @@
                     t2: document.getElementById(`hp1-t2-${k}`).value,
                     t3: document.getElementById(`hp1-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp1-pu-${k}`).value),
+                    tu: document.getElementById(`hp1-tu-${k}`).value,
+                    t3d: document.getElementById(`hp1-t3d-${k}`).value,
                     to: document.getElementById(`hp1-to-${k}`).value
                 };
             });
@@ -2007,6 +2034,8 @@
                     t2: document.getElementById(`hp2-t2-${k}`).value,
                     t3: document.getElementById(`hp2-t3-${k}`).value,
                     pu: Number(document.getElementById(`hp2-pu-${k}`).value),
+                    tu: document.getElementById(`hp2-tu-${k}`).value,
+                    t3d: document.getElementById(`hp2-t3d-${k}`).value,
                     to: document.getElementById(`hp2-to-${k}`).value
                 };
             });
