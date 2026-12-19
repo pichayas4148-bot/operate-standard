@@ -855,13 +855,9 @@
                 <div class="section-divider">
                     <div class="section-subtitle">อุณหภูมิ (Temp Outlet)</div>
                     <div class="metric-grid">
-                        <div class="metric-item">
-                            <div class="m-label">Tu/T1/T2</div>
-                            <div class="m-val highlight" id="val-hp-temp-tu">-</div>
-                        </div>
-                        <div class="metric-item">
-                            <div class="m-label">T3/Td</div>
-                            <div class="m-val highlight" id="val-hp-temp-t3">-</div>
+                        <div class="metric-item full">
+                            <div class="m-label">Temp Outlet</div>
+                            <div class="m-val highlight" id="val-hp-temp-range">-</div>
                         </div>
                     </div>
                 </div>
@@ -1740,8 +1736,24 @@
             document.getElementById('val-hp-t3').innerHTML = `${hpData.t3} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-pressup').innerHTML = `${hpData.pu} <span class="m-unit">s</span>`;
             document.getElementById('val-hp-total').innerHTML = `${totalHpTime} <span class="m-unit">s</span>`;
-            document.getElementById('val-hp-temp-tu').innerHTML = `${hpData.tu || '-'} ${hpData.tu && hpData.tu !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
-            document.getElementById('val-hp-temp-t3').innerHTML = `${hpData.t3d || '-'} ${hpData.t3d && hpData.t3d !== '-' ? '<span class="m-unit">°C</span>' : ''}`;
+            const tuVal = String(hpData.tu || '-').trim();
+            const t3Val = String(hpData.t3d || '-').trim();
+            let tempRangeText = '-';
+            if (tuVal !== '-' && t3Val !== '-') {
+                const n1 = parseFloat(tuVal), n2 = parseFloat(t3Val);
+                if (!isNaN(n1) && !isNaN(n2)) {
+                    tempRangeText = (n1 === n2)
+                        ? `${n1} <span class="m-unit">°C</span>`
+                        : `${Math.min(n1, n2)}–${Math.max(n1, n2)} <span class="m-unit">°C</span>`;
+                } else {
+                    tempRangeText = `${t3Val}–${tuVal} <span class="m-unit">°C</span>`;
+                }
+            } else if (tuVal !== '-') {
+                tempRangeText = `${tuVal} <span class="m-unit">°C</span>`;
+            } else if (t3Val !== '-') {
+                tempRangeText = `${t3Val} <span class="m-unit">°C</span>`;
+            }
+            document.getElementById('val-hp-temp-range').innerHTML = tempRangeText;
 
             // ================= 4. TIPPLE =================
             const oCfg = appData.oven;
